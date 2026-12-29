@@ -3,13 +3,13 @@ import { Download } from 'lucide-react';
 
 export default function Gestores() {
   return (
-    <div className="flex flex-col justify-center w-full min-h-[calc(100vh-80px)] items-center bg-[#FDFBF7]">
+    <div className="flex flex-col justify-center w-full min-h-[calc(100vh-80px)] items-center bg-[#FDFBF7] overflow-x-hidden">
       <div className="w-full max-w-7xl px-6 md:px-10 py-24 grid grid-cols-12 gap-10 md:gap-16 items-start">
         
         {/* Left Side: Massive Heading and Action */}
-        <div className="col-span-12 lg:col-span-6 flex flex-col gap-10 lg:pr-10 pb-10 lg:pb-0">
-          <h1 className="text-[40px] md:text-[64px] font-extrabold text-[#0A1128] leading-[1.05] tracking-tight">
-            Adote o EducaHUB na sua rede <span className="text-[#C6EDDF] bg-[#0A1128] px-2 rounded-sm whitespace-nowrap">pública</span> ou privada.
+        <div className="col-span-12 lg:col-span-6 flex flex-col gap-10 lg:pr-10 pb-10 lg:pb-0 min-w-0">
+          <h1 className="text-[36px] sm:text-[40px] md:text-[64px] font-extrabold text-[#0A1128] leading-[1.05] tracking-tight break-words">
+            Adote o EducaHUB na sua rede <span className="text-[#C6EDDF] bg-[#0A1128] px-2 rounded-sm inline-block">pública</span> ou privada.
           </h1>
 
           <motion.a
@@ -17,9 +17,9 @@ export default function Gestores() {
             download="EducaHUB_Manual_Gestores.pdf"
             whileHover={{ scale: 0.98 }}
             whileTap={{ scale: 0.95 }}
-            className="w-fit bg-[#C6EDDF] text-[#0A1128] font-extrabold px-8 py-5 rounded-full text-[15px] flex items-center justify-center gap-3 transition-colors mt-4 shadow-none"
+            className="w-fit max-w-full bg-[#C6EDDF] text-[#0A1128] font-extrabold px-6 sm:px-8 py-4 sm:py-5 rounded-full text-[15px] flex items-center justify-center gap-3 transition-colors mt-4 shadow-none"
           >
-            Download da Cartilha PDF <Download size={20} strokeWidth={2.5} />
+            Download da Cartilha PDF <Download size={20} strokeWidth={2.5} className="shrink-0" />
           </motion.a>
         </div>
 

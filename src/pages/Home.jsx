@@ -37,7 +37,7 @@ export default function Home() {
             whileHover={{ scale: 0.98 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => navigate('/gestores')}
-            className="bg-[#C6EDDF] hover:bg-[#AEE0CC] text-[#0A1128] font-extrabold px-8 py-5 rounded-full text-[15px] sm:text-[16px] text-center shadow-none transition-colors whitespace-nowrap"
+            className="bg-[#0A1128] hover:bg-[#162247] text-[#C6EDDF] font-extrabold px-8 py-5 rounded-full text-[15px] sm:text-[16px] text-center shadow-none transition-colors whitespace-nowrap"
           >
             Quero adotar na minha escola
           </motion.button>

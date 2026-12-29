@@ -6,7 +6,8 @@ import { Link } from 'react-router-dom';
 export default function Projeto() {
   const { scrollYProgress } = useScroll();
   
-  const scalePrompt = useTransform(scrollYProgress, [0.9, 0.99], [1, 0]);
+  const scalePrompt = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
+  const opacityPrompt = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
 
   const refHeader = useRef(null);
   const { scrollYProgress: scrollProgHeader } = useScroll({
@@ -53,8 +54,8 @@ export default function Projeto() {
       />
 
       <motion.div 
-        style={{ scale: scalePrompt }}
-        className="fixed bottom-10 right-10 lg:right-16 z-40 flex flex-col items-center gap-2 will-change-transform origin-bottom"
+        style={{ scale: scalePrompt, opacity: opacityPrompt }}
+        className="fixed bottom-10 right-10 lg:right-16 z-40 flex flex-col items-center gap-2 will-change-transform origin-bottom pointer-events-none"
       >
         <span className="text-[#0A1128] font-extrabold text-[12px] uppercase tracking-widest bg-white/80 px-2 py-1 backdrop-blur-sm rounded-md shadow-sm">
           Role para Explorar
@@ -100,20 +101,18 @@ export default function Projeto() {
                   href="https://www.colegioeducar.org/" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-2 py-0.5 rounded-sm whitespace-nowrap inline-flex items-center gap-1.5 underline decoration-2 underline-offset-4"
+                  className="bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-1.5 py-0.5 rounded-sm whitespace-nowrap inline-flex items-center gap-1 underline decoration-2 underline-offset-4"
                 >
                   Colégio Educar <ExternalLink size={20} strokeWidth={2.5} />
-                </a>
-                , em Guarulhos. Na época, utilizamos a eletiva de empreendedorismo para estruturar campanhas e vender doces em prol do{' '}
+                </a>, em Guarulhos. Na época, utilizamos a eletiva de empreendedorismo para estruturar campanhas e vender doces em prol do{' '}
                 <a 
                   href="https://nucleobatuira.org.br/" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-2 py-0.5 rounded-sm whitespace-nowrap inline-flex items-center gap-1.5 underline decoration-2 underline-offset-4"
+                  className="bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-1.5 py-0.5 rounded-sm whitespace-nowrap inline-flex items-center gap-1 underline decoration-2 underline-offset-4"
                 >
                   Núcleo Batuíra <ExternalLink size={20} strokeWidth={2.5} />
-                </a>
-                . Ver o valor que nós mesmos arrecadamos se transformar em doações na Páscoa Solidária e no Dia das Crianças trouxe uma nova perspectiva sobre mobilização. Essa dinâmica evidenciou que a estrutura escolar, somada à dedicação dos alunos, gera resultados concretos. Como{' '}
+                </a>. Ver o valor que nós mesmos arrecadamos se transformar em doações na Páscoa Solidária e no Dia das Crianças trouxe uma nova perspectiva sobre mobilização. Essa dinâmica evidenciou que a estrutura escolar, somada à dedicação dos alunos, gera resultados concretos. Como{' '}
                 <Link 
                   to="/idealizador" 
                   className="bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-2 py-0.5 rounded-sm whitespace-nowrap inline-flex items-center underline decoration-2 underline-offset-4"
