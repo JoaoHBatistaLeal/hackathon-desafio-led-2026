@@ -146,7 +146,7 @@ function Footer() {
         </div>
 
         <div className="col-span-1 md:col-span-4 flex flex-col gap-4 md:items-end">
-          <p className="text-[13px] text-[#C6EDDF]/50 font-extrabold uppercase tracking-widest w-full md:text-right">
+          <p className="text-[13px] text-[#C6EDDF]/85 font-extrabold uppercase tracking-widest w-full md:text-right">
             Reconhecimento
           </p>
           <div className="flex flex-col gap-3 w-full md:items-end">

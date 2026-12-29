@@ -6,8 +6,7 @@ const faqs = [
   { q: 'Quem pode se voluntariar?', a: 'Empreendedores locais, ensinando ofícios rápidos em sessões de 2 a 4 horas.' },
   { q: 'Como funciona a retenção?', a: 'Regra de 85% como blindagem, não punição. Há flexibilidade empática para imprevistos documentados (saúde, família). O foco é a retenção como acesso, não exclusão.' },
   { q: 'Como adotar o programa?', a: 'Diretamente com a gestão escolar. Fornecemos os manuais sem custo inicial.' },
-  { q: 'Os custos são elevados?', a: 'Não. Aproveita-se a infraestrutura ociosa, exigindo apenas kits básicos.' },
-  { q: 'É caro para manter?', a: 'Modelo autossustentável. Fundo de reinvestimento mantido por uma pequena taxa das operações repõe os materiais.' },
+  { q: 'Os custos de implantação e manutenção são elevados?', a: 'Não. Aproveita-se a infraestrutura ociosa, exigindo apenas kits básicos. O modelo é autossustentável: um fundo de reinvestimento mantido por uma pequena taxa das operações repõe os materiais.' },
   { q: 'Como o aluno ganha renda?', a: 'Recebe a porcentagem do lucro de seus serviços. Torna-se produtivo e cria portfólio para Jovem Aprendiz.' },
   { q: 'A quem os serviços são oferecidos?', a: 'Comunidade, a preços populares.' },
 ];
@@ -60,7 +59,7 @@ export default function FAQ() {
         {/* Left Side: Title anchored (Corrigido para mobile) */}
         <div className="col-span-12 lg:col-span-4 relative lg:sticky lg:top-32 z-10">
           <h1 className="text-[36px] md:text-[72px] font-extrabold text-[#0A1128] leading-[1.1] md:leading-[1] tracking-tight">
-            Perguntas<br className="hidden md:block" /> <span className="text-[#0A1128]/30">Frequentes</span>
+            Perguntas<br className="hidden md:block" /> <span className="text-[#0A1128]/70">Frequentes</span>
           </h1>
         </div>
 
