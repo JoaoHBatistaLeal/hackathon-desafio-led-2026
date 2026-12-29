@@ -53,12 +53,12 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <div className="flex justify-center w-full pb-20 md:pb-32 pt-16 md:pt-20 bg-[#FDFBF7] min-h-[calc(100vh-80px)]">
+    <div className="flex justify-center w-full pb-20 md:pb-32 pt-16 md:pt-20 bg-[#FDFBF7] min-h-[calc(100vh-80px)] overflow-x-hidden">
       <div className="w-full max-w-7xl px-6 md:px-10 grid grid-cols-12 gap-8 md:gap-16 items-start">
         
         {/* Left Side: Title anchored (Corrigido para mobile) */}
-        <div className="col-span-12 lg:col-span-4 relative lg:sticky lg:top-32 z-10">
-          <h1 className="text-[36px] md:text-[72px] font-extrabold text-[#0A1128] leading-[1.1] md:leading-[1] tracking-tight">
+        <div className="col-span-12 lg:col-span-4 relative lg:sticky lg:top-32 z-10 min-w-0">
+          <h1 className="text-[32px] sm:text-[36px] md:text-[72px] font-extrabold text-[#0A1128] leading-[1.1] md:leading-[1] tracking-tight break-words">
             Perguntas<br className="hidden md:block" /> <span className="text-[#0A1128]/70">Frequentes</span>
           </h1>
         </div>
