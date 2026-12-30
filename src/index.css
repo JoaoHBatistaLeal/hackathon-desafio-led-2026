@@ -140,9 +140,9 @@ p { text-wrap: pretty; }
   background: radial-gradient(46rem 26rem at 85% 0%, rgba(198, 237, 223, 0.10), transparent 65%);
 }
 
-.card-hard { transition: transform .35s var(--ease-out-soft), box-shadow .35s var(--ease-out-soft); }
+.card-hard { transform: rotate(var(--tilt, 0deg)); transition: transform .35s var(--ease-out-soft), box-shadow .35s var(--ease-out-soft); }
 @media (hover: hover) {
-  .card-hard:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--color-brand-navy); }
+  .card-hard:hover { transform: translate(-3px, -3px) rotate(0deg); box-shadow: 11px 11px 0 var(--color-brand-navy); }
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(0) scale(0.97); }
   .btn svg { transition: transform .3s var(--ease-out-soft); }
@@ -186,3 +186,7 @@ p { text-wrap: pretty; }
 }
 @media (hover: hover) { .photo-taped:hover { transform: rotate(0.5deg) translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .photo-taped { transition: none; } }
+/* imperfeição intencional: inclinação mínima, só em cards pontuais */
+.tilt-l { --tilt: -0.9deg; }
+.tilt-r { --tilt: 0.9deg; }
+@media (prefers-reduced-motion: reduce) { .card-hard:hover { transform: rotate(var(--tilt, 0deg)); } }

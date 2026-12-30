@@ -43,7 +43,7 @@ export default function Home() {
         <div className="container-x grid grid-cols-12 lg:gap-x-10 gap-y-10 py-16 md:py-24 items-center">
           <Reveal as="p" className="col-span-12 lg:col-span-7 display-lg text-[#FDFBF7]">
             A proposta é utilizar o contraturno para estruturar o{' '}
-            <span className="text-[#C6EDDF] underline decoration-[#F2B134] decoration-4 underline-offset-8">Hub de Micro-Renda</span>.
+            <span className="text-[#C6EDDF] underline decoration-wavy decoration-[#F2B134] decoration-[3px] underline-offset-[10px]">Hub de Micro-Renda</span>.
           </Reveal>
 
           <Stagger className="col-span-12 lg:col-span-5 lg:col-start-8 flex flex-col gap-4">

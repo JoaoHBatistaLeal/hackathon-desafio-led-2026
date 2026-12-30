@@ -41,8 +41,9 @@ export default function Gestores() {
               <Item
                 as="li"
                 key={i}
-                className={`card-hard p-6 md:p-7 flex flex-col gap-5 ${i === 1 ? 'md:mt-8' : ''} ${i === 2 ? 'md:mt-16' : ''}`}
+                className={`card-hard taped p-6 md:p-7 flex flex-col gap-5 ${i === 0 ? 'tilt-l' : ''} ${i === 1 ? 'md:mt-8' : ''} ${i === 2 ? 'md:mt-16 tilt-r' : ''}`}
               >
+                {i === 1 && <span aria-hidden="true" className="tape tape-top" />}
                 <span className="self-start bg-[#F2B134] text-[#0A1128] text-[15px] font-extrabold tabular-nums px-3 py-1 rounded-full">
                   {String(i + 1).padStart(2, '0')}
                 </span>

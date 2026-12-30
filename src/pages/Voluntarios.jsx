@@ -13,7 +13,8 @@ export default function Voluntarios() {
             <Item as="h1" className="display-xl">Por que ser voluntário?</Item>
           </Stagger>
           <Reveal delay={0.15} className="col-span-12 lg:col-span-5">
-            <div className="card-hard bg-[#C6EDDF] p-6 md:p-8">
+            <div className="card-hard taped tilt-r bg-[#C6EDDF] p-6 md:p-8">
+              <span aria-hidden="true" className="tape tape-top" />
               <h2 className="eyebrow text-[#0A1128]/80 mb-4">O Papel da Comunidade</h2>
               <p className="text-[22px] md:text-[28px] font-extrabold leading-[1.3] tracking-tight text-[#0A1128]">
                 A comunidade investindo tempo nela mesma.

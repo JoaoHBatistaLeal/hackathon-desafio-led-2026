@@ -108,8 +108,9 @@ export default function Projeto() {
           </div>
 
           <Reveal delay={0.1} className="col-span-12 lg:col-span-4 lg:mt-14">
-            <div className="card-hard overflow-hidden">
-              <div className="relative p-6 md:p-7 border-b-2 border-[#0A1128] bg-[#C6EDDF]">
+            <div className="card-hard taped tilt-l">
+              <span aria-hidden="true" className="tape tape-top" />
+              <div className="relative overflow-hidden rounded-t-[1.1rem] p-6 md:p-7 border-b-2 border-[#0A1128] bg-[#C6EDDF]">
                 <motion.span
                   aria-hidden="true"
                   initial={{ scaleY: 0 }}
@@ -120,7 +121,7 @@ export default function Projeto() {
                 />
                 <p className="eyebrow text-[#0A1128]">Evidências Visuais de como foi validado</p>
               </div>
-              <ul className="list-none p-0 m-0">
+              <ul className="list-none p-0 m-0 rounded-b-[1.1rem] overflow-hidden">
                 {evidences.map((e) => (
                   <li key={e.n} className="border-t-2 border-[#0A1128]/15 first:border-t-0">
                     <a
