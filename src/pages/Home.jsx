@@ -7,7 +7,7 @@ export default function Home() {
   const navigate = useNavigate();
 
   return (
-    <div className="w-full min-h-[calc(100vh-80px)] bg-[#FDFBF7] flex items-center">
+    <div className="paper-grain w-full min-h-[calc(100vh-80px)] bg-[#FDFBF7] flex items-center">
       <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-16 lg:py-20">
         {/* Título — alinhado às mesmas margens do header e do rodapé */}
         <Reveal as="h1" className="max-w-5xl text-[34px] sm:text-[44px] md:text-[58px] lg:text-[68px] font-extrabold text-[#0A1128] leading-[1.14] tracking-[-0.025em]">
@@ -56,7 +56,7 @@ export default function Home() {
                   whileHover={{ scale: 0.99 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => navigate('/voluntarios')}
-                  className="w-full min-h-[54px] bg-[#C6EDDF] hover:bg-[#AEE0CC] text-[#0A1128] font-extrabold px-7 py-3.5 rounded-full text-[16px] text-center shadow-none transition-colors whitespace-nowrap"
+                  className="w-full min-h-[54px] bg-[#EBF5F1] hover:bg-[#D9EFE7] border border-[#C6EDDF] text-[#0A1128] font-extrabold px-7 py-3.5 rounded-full text-[16px] text-center shadow-none transition-colors whitespace-nowrap"
                 >
                   Por que ser voluntário?
                 </motion.button>
