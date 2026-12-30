@@ -57,10 +57,12 @@ body {
   scroll-margin-top: 80px;
 }
 
-/* Textura sutil de papel + variação tonal derivada apenas da paleta original (#FDFBF7 + tints de #C6EDDF). */
+/* Textura sutil de papel + variação tonal derivada da paleta original.
+   .surface-warm (#F5F1E8) é exclusiva do hero de /idealizador (contexto papel/Polaroid). */
 .paper-grain,
 .surface-mint-subtle,
-.surface-mint-soft {
+.surface-mint-soft,
+.surface-warm {
   position: relative;
   isolation: isolate;
 }
@@ -70,9 +72,13 @@ body {
 .surface-mint-soft {
   background-color: #EBF5F1;
 }
+.surface-warm {
+  background-color: #F5F1E8;
+}
 .paper-grain::before,
 .surface-mint-subtle::before,
-.surface-mint-soft::before {
+.surface-mint-soft::before,
+.surface-warm::before {
   content: "";
   position: absolute;
   inset: 0;
