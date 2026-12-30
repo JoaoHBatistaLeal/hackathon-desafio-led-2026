@@ -8,8 +8,8 @@ export default function Home() {
 
   return (
     <div className="w-full min-h-[calc(100vh-80px)] flex flex-col">
-      {/* Faixa 1: título em branco quente (#F5F1E8) com grão de papel */}
-      <section className="surface-warm w-full border-b border-[#0A1128]/12">
+      {/* Faixa 1: título em tint bem leve de verde-água (#F3FAF7) com grão de papel */}
+      <section className="surface-mint-subtle w-full border-b border-[#0A1128]/10">
         <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20 lg:py-24">
           <Reveal as="h1" className="max-w-5xl text-[34px] sm:text-[44px] md:text-[58px] lg:text-[68px] font-extrabold text-[#0A1128] leading-[1.14] tracking-[-0.025em]">
             O pico de evasão escolar no Brasil acontece aos{' '}

@@ -82,7 +82,7 @@ export default function FAQ() {
 
   return (
     <div className="w-full min-h-[calc(100vh-80px)] flex flex-col">
-      <section className="surface-warm w-full border-b border-[#0A1128]/12">
+      <section className="surface-mint-subtle w-full border-b border-[#0A1128]/10">
         <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-16 lg:py-20">
           <Reveal as="h1" className="text-[36px] sm:text-[44px] lg:text-[56px] xl:text-[64px] font-extrabold text-[#0A1128] leading-[1.06] tracking-[-0.025em]">
             <span className="whitespace-nowrap">Perguntas</span>{' '}

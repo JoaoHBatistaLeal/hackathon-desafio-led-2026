@@ -57,21 +57,21 @@ body {
   scroll-margin-top: 80px;
 }
 
-/* Textura sutil de papel + variação tonal dentro da própria paleta. */
+/* Textura sutil de papel + variação tonal derivada apenas da paleta original (#FDFBF7 + tints de #C6EDDF). */
 .paper-grain,
-.surface-warm,
+.surface-mint-subtle,
 .surface-mint-soft {
   position: relative;
   isolation: isolate;
 }
-.surface-warm {
-  background-color: #F5F1E8;
+.surface-mint-subtle {
+  background-color: #F3FAF7;
 }
 .surface-mint-soft {
   background-color: #EBF5F1;
 }
 .paper-grain::before,
-.surface-warm::before,
+.surface-mint-subtle::before,
 .surface-mint-soft::before {
   content: "";
   position: absolute;

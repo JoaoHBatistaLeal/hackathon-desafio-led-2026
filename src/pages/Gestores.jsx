@@ -5,8 +5,8 @@ import { Reveal, Stagger, Item, Highlight } from '../components/Reveal';
 export default function Gestores() {
   return (
     <div className="w-full min-h-[calc(100vh-80px)] flex flex-col overflow-x-clip">
-      {/* Faixa 1: título + ação em branco quente */}
-      <section className="surface-warm w-full border-b border-[#0A1128]/12">
+      {/* Faixa 1: título + ação em tint bem leve de verde-água (#F3FAF7) */}
+      <section className="surface-mint-subtle w-full border-b border-[#0A1128]/10">
         <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-12 items-end">
           <Reveal as="h1" className="lg:col-span-8 text-[34px] sm:text-[42px] md:text-[54px] lg:text-[62px] font-extrabold text-[#0A1128] leading-[1.1] tracking-[-0.025em] min-w-0">
             Adote o EducaHUB na sua rede{' '}
