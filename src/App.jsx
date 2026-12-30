@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, ExternalLink } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
@@ -8,6 +8,7 @@ import Gestores from './pages/Gestores';
 import Voluntarios from './pages/Voluntarios';
 import FAQ from './pages/FAQ';
 import Idealizador from './pages/Idealizador';
+import NotFound from './pages/NotFound';
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -124,14 +125,11 @@ function Footer() {
 
         <div className="col-span-1 md:col-span-4 flex flex-col gap-2">
           <p className="text-[20px] font-extrabold text-[#FDFBF7] tracking-tight">EducaHUB</p>
-          <p className="text-[15px] text-[#FDFBF7]/70 font-medium max-w-sm leading-relaxed">
+          <p className="text-[15px] text-[#D9EFE7] font-medium max-w-sm leading-relaxed">
             Hub de Micro-Renda Escolar. Reduzindo evasão através de pertencimento econômico.
           </p>
         </div>
         <div className="col-span-1 md:col-span-4 flex flex-col gap-4 md:pl-8">
-          <p className="text-[13px] text-[#C6EDDF]/50 font-extrabold uppercase tracking-widest">
-            Mapa do Site
-          </p>
           <nav className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link 
@@ -146,7 +144,7 @@ function Footer() {
         </div>
 
         <div className="col-span-1 md:col-span-4 flex flex-col gap-4 md:items-end">
-          <p className="text-[13px] text-[#C6EDDF]/85 font-extrabold uppercase tracking-widest w-full md:text-right">
+          <p className="text-[13px] text-[#C6EDDF] font-extrabold uppercase tracking-widest w-full md:text-right">
             Reconhecimento
           </p>
           <div className="flex flex-col gap-3 w-full md:items-end">
@@ -162,7 +160,7 @@ function Footer() {
               href="https://somos.globo.com/movimento-led/desafio-led/noticia/desafio-led-globo-2026-divulga-os-40-projetos-selecionados-para-a-proxima-etapa.ghtml" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-[14px] font-bold text-[#FDFBF7]/70 hover:text-[#C6EDDF] transition-colors w-fit md:text-right"
+              className="text-[14px] font-bold text-[#D9EFE7] hover:text-[#C6EDDF] transition-colors w-fit md:text-right"
             >
               Fase Anterior (Top 40)
             </a>
@@ -170,7 +168,7 @@ function Footer() {
               href="https://somos.globo.com/movimento-led-luz-na-educacao/desafio-led/noticia/desafio-led-globo-2026-recebe-mais-de-3820-inscricoes-e-avanca-para-a-proxima-fase.ghtml" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-[14px] font-bold text-[#FDFBF7]/70 hover:text-[#C6EDDF] transition-colors w-fit md:text-right"
+              className="text-[14px] font-bold text-[#D9EFE7] hover:text-[#C6EDDF] transition-colors w-fit md:text-right"
             >
               Fase Inicial (Top 80)
             </a>
@@ -182,23 +180,32 @@ function Footer() {
   );
 }
 
+function Layout() {
+  return (
+    <div className="min-h-screen font-sans selection:bg-[#C6EDDF] selection:text-[#0A1128]">
+      <Header />
+      <main className="pt-[80px]">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <Router>
-      <div className="min-h-screen font-sans selection:bg-[#C6EDDF] selection:text-[#0A1128]">
-        <Header />
-        <main className="pt-[80px]">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/projeto" element={<Projeto />} />
-            <Route path="/gestores" element={<Gestores />} />
-            <Route path="/voluntarios" element={<Voluntarios />} />
-            <Route path="/faq" element={<FAQ />} />
-            <Route path="/idealizador" element={<Idealizador />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/projeto" element={<Projeto />} />
+          <Route path="/gestores" element={<Gestores />} />
+          <Route path="/voluntarios" element={<Voluntarios />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/idealizador" element={<Idealizador />} />
+        </Route>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </Router>
   );
 }
