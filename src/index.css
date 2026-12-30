@@ -4,6 +4,8 @@
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --color-brand-mint: #C6EDDF;
+  --color-brand-mint-wash: #EBF5F1;
+  --color-brand-mint-hover: #D9EFE7;
   --color-brand-navy: #0A1128;
   --color-brand-bg: #FDFBF7;
 }
@@ -53,4 +55,41 @@ body {
 
 [id] {
   scroll-margin-top: 80px;
+}
+
+/* Hairline única para demarcar nav, faixas e sections com consistência. */
+.section-divider {
+  border-bottom: 1px solid rgba(10, 17, 40, 0.14);
+}
+
+/* Textura sutil de papel + variação tonal derivada da paleta original.
+   .surface-warm (#F5F1E8) é exclusiva de /idealizador e 404 (contexto papel/fita). */
+.paper-grain,
+.surface-mint-subtle,
+.surface-mint-soft,
+.surface-warm {
+  position: relative;
+  isolation: isolate;
+}
+.surface-mint-subtle {
+  background-color: #F3FAF7;
+}
+.surface-mint-soft {
+  background-color: #EBF5F1;
+}
+.surface-warm {
+  background-color: #F5F1E8;
+}
+.paper-grain::before,
+.surface-mint-subtle::before,
+.surface-mint-soft::before,
+.surface-warm::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.072;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
 }
