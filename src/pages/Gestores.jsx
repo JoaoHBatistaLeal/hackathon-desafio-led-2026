@@ -44,7 +44,7 @@ export default function Gestores() {
             </div>
           </Stagger>
 
-          <Reveal delay={0.14} className="lg:col-span-5 bg-[#FDFBF7] rounded-xl border border-[#0A1128]/12 p-6 md:p-8 flex flex-col gap-4 min-w-0">
+          <Reveal delay={0.14} className="lg:col-span-5 pt-8 border-t border-[#0A1128]/14 lg:pt-0 lg:border-t-0 lg:border-l lg:border-[#0A1128]/14 lg:pl-12 flex flex-col gap-5 min-w-0">
             <h2 className="text-[13px] font-extrabold text-[#0A1128]/65 uppercase tracking-widest">
               Regra de Licenciamento
             </h2>

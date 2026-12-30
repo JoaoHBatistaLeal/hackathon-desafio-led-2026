@@ -21,10 +21,10 @@ function AccordionItem({ index, question, answer, isOpen, isLast, onToggle }) {
 
   return (
     <div
-      className={`border-t border-[#0A1128]/15 ${isLast ? 'border-b' : ''} border-l-[3px] shadow-none transition-colors ${
+      className={`border-t border-[#0A1128]/14 ${isLast ? 'border-b' : ''} border-l-[3px] bg-transparent shadow-none transition-colors ${
         isOpen
-          ? 'border-l-[#0A1128] bg-[#FDFBF7]'
-          : 'border-l-transparent hover:border-l-[#0A1128]/30 hover:bg-[#FDFBF7]/55'
+          ? 'border-l-[#0A1128]'
+          : 'border-l-transparent hover:border-l-[#0A1128]/30'
       }`}
     >
       <h2 className="m-0">
@@ -34,8 +34,8 @@ function AccordionItem({ index, question, answer, isOpen, isLast, onToggle }) {
           onClick={onToggle}
           aria-expanded={isOpen}
           aria-controls={panelId}
-          className={`w-full min-h-[68px] flex items-center justify-between gap-4 md:gap-6 text-left py-5 md:py-6 shadow-none transition-[padding] duration-200 focus:outline-none focus-visible:outline-2 focus-visible:outline-[#C6EDDF] focus-visible:outline-offset-[-2px] cursor-pointer ${
-            isOpen ? 'px-3.5 md:px-5' : 'px-0 md:px-2'
+          className={`w-full min-h-[68px] flex items-center justify-between gap-4 md:gap-6 text-left py-5 md:py-6 pr-0 shadow-none transition-[padding] duration-200 focus:outline-none focus-visible:outline-2 focus-visible:outline-[#0A1128] focus-visible:outline-offset-[-2px] cursor-pointer ${
+            isOpen ? 'pl-4 md:pl-5' : 'pl-0'
           }`}
         >
           <span className="text-[18px] md:text-[21px] font-bold md:font-extrabold text-[#0A1128] leading-[1.35] tracking-tight">
@@ -67,7 +67,7 @@ function AccordionItem({ index, question, answer, isOpen, isLast, onToggle }) {
             transition={{ duration: reduce ? 0 : DURATION * 0.65, ease: EASE }}
             className="overflow-hidden shadow-none"
           >
-            <div className="px-3.5 md:px-5 pb-6 md:pb-7 pr-6 md:pr-16">
+            <div className="pl-4 md:pl-5 pr-4 md:pr-16 pb-7 md:pb-8">
               <p className="text-[16px] md:text-[18px] text-[#0A1128]/80 leading-[1.65] font-medium max-w-[70ch]">
                 {answer}
               </p>
