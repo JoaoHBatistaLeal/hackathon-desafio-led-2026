@@ -57,7 +57,7 @@ export default function Projeto() {
         style={{ scale: scalePrompt, opacity: opacityPrompt }}
         className="fixed bottom-10 right-10 lg:right-16 z-40 flex flex-col items-center gap-2 will-change-transform origin-bottom pointer-events-none"
       >
-        <span className="text-[#0A1128] font-extrabold text-[12px] uppercase tracking-widest bg-white/80 px-2 py-1 backdrop-blur-sm rounded-md shadow-sm">
+        <span className="text-[#0A1128] font-extrabold text-[13px] uppercase tracking-widest bg-white/80 px-2 py-1 backdrop-blur-sm rounded-md shadow-sm">
           Role para Explorar
         </span>
         <motion.div 
@@ -70,16 +70,16 @@ export default function Projeto() {
       </motion.div>
 
       <section ref={refHeader} className="w-full relative h-[60vh] flex items-center justify-center bg-[#FDFBF7] overflow-hidden">
-        <div className="w-full max-w-7xl px-6 md:px-10 grid grid-cols-12 gap-8 items-end relative z-10">
-          <div className="col-span-12 md:col-span-8 overflow-hidden py-4">
+        <div className="w-full max-w-7xl px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-y-6 md:gap-8 items-end relative z-10">
+          <div className="md:col-span-8 overflow-hidden py-4 min-w-0">
             <motion.h1 
               style={{ y: yHeaderTitle }} 
-              className="text-[48px] md:text-[80px] font-extrabold text-[#0A1128] tracking-tight leading-[1] will-change-transform"
+              className="text-[40px] sm:text-[48px] md:text-[80px] font-extrabold text-[#0A1128] tracking-tight leading-[1.05] md:leading-[1] will-change-transform"
             >
               Conheça o Projeto
             </motion.h1>
           </div>
-          <div className="col-span-12 md:col-span-4 flex md:justify-end overflow-hidden py-4">
+          <div className="hidden md:flex md:col-span-4 md:justify-end overflow-hidden py-4">
           </div>
         </div>
       </section>
@@ -145,21 +145,21 @@ export default function Projeto() {
               <motion.a 
                 style={{ x: xLink1 }}
                 href="https://www.instagram.com/reel/C3-gzSTr_OL/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" 
-                className="inline-flex items-center gap-3 text-[18px] font-extrabold text-[#0A1128] hover:text-[#C6EDDF] transition-colors w-fit will-change-transform"
+                className="min-h-[44px] inline-flex items-center gap-3 text-[18px] font-extrabold text-[#0A1128] hover:text-[#C6EDDF] transition-colors w-fit will-change-transform"
               >
                 <ExternalLink size={20} strokeWidth={3} /> Ver Evidência 1
               </motion.a>
               <motion.a 
                 style={{ x: xLink2 }}
                 href="https://www.instagram.com/reel/DA1A1MaxjIP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" 
-                className="inline-flex items-center gap-3 text-[18px] font-extrabold text-[#0A1128] hover:text-[#C6EDDF] transition-colors w-fit will-change-transform"
+                className="min-h-[44px] inline-flex items-center gap-3 text-[18px] font-extrabold text-[#0A1128] hover:text-[#C6EDDF] transition-colors w-fit will-change-transform"
               >
                 <ExternalLink size={20} strokeWidth={3} /> Ver Evidência 2
               </motion.a>
               <motion.a 
                 style={{ x: xLink3 }}
                 href="https://www.instagram.com/reel/DIjedNAx_J1/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" 
-                className="inline-flex items-center gap-3 text-[18px] font-extrabold text-[#0A1128] hover:text-[#C6EDDF] transition-colors w-fit will-change-transform"
+                className="min-h-[44px] inline-flex items-center gap-3 text-[18px] font-extrabold text-[#0A1128] hover:text-[#C6EDDF] transition-colors w-fit will-change-transform"
               >
                 <ExternalLink size={20} strokeWidth={3} /> Ver Evidência 3
               </motion.a>
@@ -271,18 +271,18 @@ export default function Projeto() {
               <span className="text-[14px] font-extrabold text-[#0A1128]/70 uppercase tracking-widest">
                 Ver Fases Anteriores no G1
               </span>
-              <div className=" gap-6">
+              <div className="flex gap-6">
                 <a 
                   href="https://somos.globo.com/movimento-led/desafio-led/noticia/desafio-led-globo-2026-divulga-os-40-projetos-selecionados-para-a-proxima-etapa.ghtml" 
                   target="_blank" rel="noopener noreferrer" 
-                  className="flex items-center gap-1.5 text-[15px] font-bold text-[#0A1128] hover:text-black transition-colors"
+                  className="min-h-[44px] flex items-center gap-1.5 text-[15px] font-bold text-[#0A1128] hover:text-black transition-colors"
                 >
                   Top 40 <ExternalLink size={16} strokeWidth={3} />
                 </a>
                 <a 
                   href="https://somos.globo.com/movimento-led-luz-na-educacao/desafio-led/noticia/desafio-led-globo-2026-recebe-mais-de-3820-inscricoes-e-avanca-para-a-proxima-fase.ghtml" 
                   target="_blank" rel="noopener noreferrer" 
-                  className="flex items-center gap-1.5 text-[15px] font-bold text-[#0A1128] hover:text-black transition-colors"
+                  className="min-h-[44px] flex items-center gap-1.5 text-[15px] font-bold text-[#0A1128] hover:text-black transition-colors"
                 >
                   Top 80 <ExternalLink size={16} strokeWidth={3} />
                 </a>
