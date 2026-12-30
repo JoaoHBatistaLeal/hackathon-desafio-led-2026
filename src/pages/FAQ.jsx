@@ -21,7 +21,7 @@ function AccordionItem({ index, question, answer, isOpen, isLast, onToggle }) {
 
   return (
     <div
-      className={`border-t border-[#0A1128]/15 ${isLast ? 'border-b' : ''} border-l-[3px] transition-colors ${
+      className={`border-t border-[#0A1128]/15 ${isLast ? 'border-b' : ''} border-l-[3px] shadow-none transition-colors ${
         isOpen
           ? 'border-l-[#C6EDDF] bg-[#EBF5F1]/75'
           : 'border-l-transparent hover:border-l-[#0A1128]/25 hover:bg-[#0A1128]/[0.025]'
@@ -34,14 +34,16 @@ function AccordionItem({ index, question, answer, isOpen, isLast, onToggle }) {
           onClick={onToggle}
           aria-expanded={isOpen}
           aria-controls={panelId}
-          className="w-full min-h-[68px] flex items-center justify-between gap-5 text-left py-5 md:py-6 px-4 md:px-6 focus:outline-none focus-visible:outline-2 focus-visible:outline-[#0A1128] focus-visible:outline-offset-[-2px] cursor-pointer"
+          className={`w-full min-h-[68px] flex items-center justify-between gap-4 md:gap-6 text-left py-5 md:py-6 shadow-none transition-[padding] duration-200 focus:outline-none focus-visible:outline-2 focus-visible:outline-[#C6EDDF] focus-visible:outline-offset-[-2px] cursor-pointer ${
+            isOpen ? 'px-3.5 md:px-5' : 'px-0 md:px-2'
+          }`}
         >
           <span className="text-[18px] md:text-[21px] font-bold md:font-extrabold text-[#0A1128] leading-[1.35] tracking-tight">
             {question}
           </span>
           <span
             aria-hidden="true"
-            className={`w-10 h-10 rounded-full shrink-0 flex items-center justify-center border transition-all duration-300 ${
+            className={`w-10 h-10 rounded-full shrink-0 flex items-center justify-center border shadow-none transition-all duration-300 ${
               isOpen
                 ? 'bg-[#0A1128] border-[#0A1128] text-[#C6EDDF] rotate-45'
                 : 'bg-transparent border-[#0A1128]/25 text-[#0A1128] rotate-0'
@@ -63,10 +65,10 @@ function AccordionItem({ index, question, answer, isOpen, isLast, onToggle }) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
             transition={{ duration: reduce ? 0 : DURATION * 0.65, ease: EASE }}
-            className="overflow-hidden"
+            className="overflow-hidden shadow-none"
           >
-            <div className="px-4 md:px-6 pb-6 md:pb-7 pr-6 md:pr-16">
-              <p className="text-[16px] md:text-[18px] text-[#0A1128]/80 leading-[1.65] font-medium max-w-[62ch]">
+            <div className="px-3.5 md:px-5 pb-6 md:pb-7 pr-6 md:pr-16">
+              <p className="text-[16px] md:text-[18px] text-[#0A1128]/80 leading-[1.65] font-medium max-w-[70ch]">
                 {answer}
               </p>
             </div>
@@ -92,8 +94,8 @@ export default function FAQ() {
       </section>
 
       <section className="paper-grain w-full flex-1 bg-[#FDFBF7] py-10 md:py-16 pb-20 md:pb-28">
-        <div className="w-full max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12">
-          <Stagger className="lg:col-span-9 flex flex-col">
+        <div className="w-full max-w-7xl mx-auto px-6 md:px-10">
+          <Stagger className="w-full flex flex-col">
             {faqs.map((faq, i) => (
               <Item key={faq.q}>
                 <AccordionItem
