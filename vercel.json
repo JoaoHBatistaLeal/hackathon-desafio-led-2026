@@ -1,10 +1,15 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
-    { "source": "/projeto/?", "destination": "/index.html" },
-    { "source": "/gestores/?", "destination": "/index.html" },
-    { "source": "/voluntarios/?", "destination": "/index.html" },
-    { "source": "/faq/?", "destination": "/index.html" },
-    { "source": "/idealizador/?", "destination": "/index.html" }
+    { "source": "/projeto", "destination": "/index.html" },
+    { "source": "/projeto/", "destination": "/index.html" },
+    { "source": "/gestores", "destination": "/index.html" },
+    { "source": "/gestores/", "destination": "/index.html" },
+    { "source": "/voluntarios", "destination": "/index.html" },
+    { "source": "/voluntarios/", "destination": "/index.html" },
+    { "source": "/faq", "destination": "/index.html" },
+    { "source": "/faq/", "destination": "/index.html" },
+    { "source": "/idealizador", "destination": "/index.html" },
+    { "source": "/idealizador/", "destination": "/index.html" }
   ]
 }

@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, ExternalLink } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
@@ -171,17 +171,31 @@ function Footer() {
   );
 }
 
+function Layout() {
+  return (
+    <div className="min-h-screen font-sans selection:bg-[#C6EDDF] selection:text-[#0A1128] overflow-x-clip">
+      <Header />
+      <main className="pt-[80px]">
+        <Outlet />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
 function Pages() {
   const location = useLocation();
   return (
     <motion.div key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
       <Routes location={location}>
-        <Route path="/" element={<Home />} />
-        <Route path="/projeto" element={<Projeto />} />
-        <Route path="/gestores" element={<Gestores />} />
-        <Route path="/voluntarios" element={<Voluntarios />} />
-        <Route path="/faq" element={<FAQ />} />
-        <Route path="/idealizador" element={<Idealizador />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/projeto" element={<Projeto />} />
+          <Route path="/gestores" element={<Gestores />} />
+          <Route path="/voluntarios" element={<Voluntarios />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/idealizador" element={<Idealizador />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
     </motion.div>
@@ -192,13 +206,7 @@ export default function App() {
   return (
     <Router>
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen font-sans selection:bg-[#C6EDDF] selection:text-[#0A1128] overflow-x-clip">
-          <Header />
-          <main className="pt-[80px]">
-            <Pages />
-          </main>
-          <Footer />
-        </div>
+        <Pages />
       </MotionConfig>
     </Router>
   );
