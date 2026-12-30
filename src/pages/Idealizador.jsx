@@ -77,10 +77,10 @@ export default function Idealizador() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`group h-full min-h-[44px] flex flex-col justify-between gap-6 rounded-2xl p-5 md:p-7 border-2 transition-colors ${
-                    f.last ? 'taped bg-[#F2B134] border-[#F2B134] text-[#0A1128]' : 'border-[#C6EDDF]/30 text-[#FDFBF7] hover:border-[#C6EDDF]'
+                    f.last ? 'bg-[#C6EDDF] border-[#C6EDDF] text-[#0A1128]' : 'border-[#C6EDDF]/30 text-[#FDFBF7] hover:border-[#C6EDDF]'
                   }`}
                 >
-                  {f.last && <span aria-hidden="true" className="tape tape-top !bg-[#C6EDDF]/80" />}                  <span className="font-extrabold tracking-tighter leading-none text-[clamp(2.75rem,1.5rem+5vw,5.5rem)] tabular-nums">{f.n}</span>
+                  <span className="font-extrabold tracking-tighter leading-none text-[clamp(2.75rem,1.5rem+5vw,5.5rem)] tabular-nums">{f.n}</span>
                   <span className="flex items-center justify-between gap-2 text-[15px] font-extrabold">
                     <span>{f.t}<span className="block text-[13px] font-bold opacity-80">{f.cta}</span></span>
                     <ExternalLink size={18} strokeWidth={3} className="shrink-0" />
@@ -99,7 +99,7 @@ export default function Idealizador() {
             <ol className="list-none p-0 m-0 border-l-[3px] border-[#0A1128] ml-1.5">
               {path.map((p) => (
                 <li key={p.t} className="relative pl-7 pb-9 last:pb-0">
-                  <span aria-hidden="true" className="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-[#F2B134] border-2 border-[#0A1128]" />
+                  <span aria-hidden="true" className="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-[#C9A46B] border-2 border-[#0A1128]" />
                   <p className="text-[19px] md:text-[21px] font-extrabold leading-snug text-[#0A1128]">{p.t}</p>
                   <p className="mt-2 text-[16px] md:text-[17px] font-semibold leading-[1.6] text-[#0A1128]/80">{p.d}</p>
                 </li>

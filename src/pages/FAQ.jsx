@@ -33,7 +33,7 @@ function AccordionItem({ index, question, answer, isOpen, onToggle }) {
           </span>
           <span
             aria-hidden="true"
-            className={`shrink-0 w-11 h-11 rounded-full flex items-center justify-center transition-colors ${isOpen ? 'bg-[#F2B134] text-[#0A1128]' : 'bg-[#0A1128] text-[#C6EDDF]'}`}
+            className={`shrink-0 w-11 h-11 rounded-full flex items-center justify-center transition-colors ${isOpen ? 'bg-[#C6EDDF] text-[#0A1128] border-2 border-[#0A1128]' : 'bg-[#0A1128] text-[#C6EDDF]'}`}
           >
             {isOpen ? <Minus size={22} strokeWidth={3} /> : <Plus size={22} strokeWidth={3} />}
           </span>
@@ -76,7 +76,7 @@ export default function FAQ() {
           </Stagger>
           <Reveal delay={0.1} className="col-span-12 lg:col-span-3 flex lg:justify-end">
             <p className="flex items-baseline gap-3">
-              <span className="text-[clamp(3rem,2rem+3vw,4.5rem)] font-extrabold leading-none tracking-tight text-[#0A1128] border-b-[6px] border-[#F2B134]">
+              <span className="text-[clamp(3rem,2rem+3vw,4.5rem)] font-extrabold leading-none tracking-tight text-[#0A1128] border-b-[4px] border-[#C9A46B]">
                 {String(faqs.length).padStart(2, '0')}
               </span>
               <span className="text-[16px] font-extrabold uppercase tracking-widest text-[#0A1128]/75">perguntas</span>

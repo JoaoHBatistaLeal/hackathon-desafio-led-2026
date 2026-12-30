@@ -34,7 +34,7 @@ function Projection({ text, hi }) {
   const focus = useInView(ref, { margin: '-42% 0px -42% 0px' });
   return (
     <Item as="li" className="relative">
-      <span aria-hidden="true" className={`absolute -left-5 lg:-left-[3.4rem] top-[0.55em] h-[2px] bg-[#F2B134] origin-left transition-all duration-500 ease-out ${focus ? 'w-4 lg:w-10 opacity-100' : 'w-1.5 opacity-50'}`} />
+      <span aria-hidden="true" className={`absolute -left-5 lg:-left-[3.4rem] top-[0.55em] h-[2px] bg-[#C9A46B] origin-left transition-all duration-500 ease-out ${focus ? 'w-4 lg:w-10 opacity-100' : 'w-1.5 opacity-50'}`} />
       <p ref={ref} className={`text-[20px] md:text-[26px] leading-[1.5] font-bold ${hi ? 'text-[#C6EDDF] font-extrabold' : 'text-[#FDFBF7]'}`}>{text}</p>
     </Item>
   );
@@ -52,7 +52,7 @@ export default function Projeto() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="fixed top-[80px] left-0 h-1 bg-[#F2B134] w-full z-40 origin-left will-change-transform"
+        className="fixed top-[80px] left-0 h-[3px] bg-[#C9A46B] w-full z-40 origin-left will-change-transform"
       />
 
       <motion.div
@@ -108,8 +108,7 @@ export default function Projeto() {
           </div>
 
           <Reveal delay={0.1} className="col-span-12 lg:col-span-4 lg:mt-14">
-            <div className="card-hard taped tilt-l">
-              <span aria-hidden="true" className="tape tape-top" />
+            <div className="card-hard">
               <div className="relative overflow-hidden rounded-t-[1.1rem] p-6 md:p-7 border-b-2 border-[#0A1128] bg-[#C6EDDF]">
                 <motion.span
                   aria-hidden="true"
@@ -117,7 +116,7 @@ export default function Projeto() {
                   whileInView={{ scaleY: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: DURATION, ease: EASE }}
-                  className="absolute left-0 top-0 bottom-0 w-2 bg-[#F2B134] origin-top"
+                  className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#C9A46B] origin-top"
                 />
                 <p className="eyebrow text-[#0A1128]">Evidências Visuais de como foi validado</p>
               </div>
@@ -151,13 +150,13 @@ export default function Projeto() {
             <a
               href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28286-necessidade-de-trabalhar-e-desinteresse-sao-principais-motivos-para-abandono-escolar"
               target="_blank" rel="noopener noreferrer"
-              className="btn btn-sun w-fit"
+              className="btn btn-mint w-fit"
             >
               Matéria do IBGE <ArrowRight size={16} strokeWidth={3} />
             </a>
           </Reveal>
 
-          <div className="col-span-12 lg:col-span-8 lg:border-l-4 lg:border-[#F2B134] lg:pl-12">
+          <div className="col-span-12 lg:col-span-8 lg:border-l-[3px] lg:border-[#C9A46B] lg:pl-12">
             <Reveal as="h2" className="eyebrow text-[#C6EDDF] mb-8">O que projetamos?</Reveal>
             <Stagger as="ol" className="list-none p-0 m-0 flex flex-col gap-6 md:gap-8">
               {projections.map((p, i) => <Projection key={i} text={p.text} hi={p.hi} />)}
@@ -183,7 +182,7 @@ export default function Projeto() {
             <a
               href="https://somos.globo.com/movimento-led/desafio-led/noticia/desafio-led-globo-2026-divulga-os-20-projetos-selecionados-para-a-proxima-etapa.ghtml"
               target="_blank" rel="noopener noreferrer"
-              className="btn btn-navy w-full text-[18px] py-5 shadow-[6px_6px_0_#F2B134]"
+              className="btn btn-navy w-full text-[18px] py-5 shadow-[6px_6px_0_#C9A46B]"
             >
               Ver Top 20 <ExternalLink size={22} strokeWidth={3} />
             </a>

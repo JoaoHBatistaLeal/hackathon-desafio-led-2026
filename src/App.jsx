@@ -43,7 +43,7 @@ function Header() {
     <header className={`fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/92 backdrop-blur-md border-b border-[#0A1128]/10 transition-shadow duration-300 ${scrolled ? 'header-solid' : ''}`}>
       <div className="container-x h-[80px] flex items-center justify-between gap-6">
         <Link to="/" className="text-[22px] font-extrabold tracking-tight text-[#0A1128] min-h-[44px] flex items-center">
-          Educa<span className="relative">HUB<span aria-hidden="true" className="absolute left-0 right-0 -bottom-0.5 h-[3px] bg-[#F2B134]" /></span>
+          Educa<span className="relative">HUB<span aria-hidden="true" className="absolute left-0 right-0 -bottom-0.5 h-[3px] bg-[#C9A46B]" /></span>
         </Link>
 
         <nav aria-label="Principal" className="hidden lg:flex items-center gap-1 xl:gap-2">
@@ -58,7 +58,7 @@ function Header() {
                   active ? 'text-[#C6EDDF] bg-[#0A1128]' : 'text-[#0A1128]/75 hover:text-[#0A1128] hover:bg-[#0A1128]/5'
                 }`}
               >
-                {active && <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#F2B134]" />}
+                {active && <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#C9A46B]" />}
                 {link.label}
               </Link>
             );
@@ -72,7 +72,7 @@ function Header() {
               href={PORTAL}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#F2B134] text-[#0A1128] min-h-[44px] px-5 rounded-full text-[14px] font-extrabold hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors whitespace-nowrap inline-flex items-center gap-2"
+              className="bg-[#0A1128] text-[#C6EDDF] min-h-[44px] px-5 rounded-full text-[14px] font-extrabold hover:bg-[#141E3D] transition-colors whitespace-nowrap inline-flex items-center gap-2"
             >
               Acessar Portal <ExternalLink size={16} strokeWidth={2.5} />
             </a>
@@ -101,7 +101,7 @@ function Header() {
                 className="min-h-[56px] flex items-center justify-between text-[20px] font-extrabold text-[#0A1128] tracking-tight border-b border-[#0A1128]/10"
               >
                 {link.label}
-                {active && <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#F2B134]" />}
+                {active && <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#C9A46B]" />}
               </Link>
             );
           })}
@@ -109,7 +109,7 @@ function Header() {
             href={PORTAL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-sun mt-5"
+            className="btn btn-navy mt-5"
           >
             Já sou parceiro: Acessar Portal <ExternalLink size={20} strokeWidth={2.5} />
           </a>
@@ -124,7 +124,7 @@ const footerLinks = [{ label: 'Início', path: '/' }, ...navLinks];
 function Footer() {
   const linkCls = 'min-h-[44px] min-w-[44px] inline-flex items-center text-[15px] font-bold text-[#FDFBF7] hover:text-[#C6EDDF] transition-colors w-fit';
   return (
-    <footer className="surface-navy border-t-[6px] border-[#F2B134]">
+    <footer className="surface-navy border-t-[4px] border-[#C9A46B]">
       <div className="container-x py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
         <div className="lg:col-span-5 flex flex-col gap-3">
           <p className="text-[22px] font-extrabold text-[#FDFBF7] tracking-tight">EducaHUB</p>

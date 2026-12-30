@@ -23,7 +23,7 @@ export default function Gestores() {
             <a
               href="/manual-gestores.pdf"
               download="EducaHUB_Manual_Gestores.pdf"
-              className="btn btn-sun w-full lg:w-auto shadow-[6px_6px_0_#0A1128]"
+              className="btn btn-navy w-full lg:w-auto shadow-[6px_6px_0_#C6EDDF]"
             >
               Download da Cartilha PDF <Download size={20} strokeWidth={2.5} className="shrink-0" />
             </a>
@@ -41,10 +41,9 @@ export default function Gestores() {
               <Item
                 as="li"
                 key={i}
-                className={`card-hard taped p-6 md:p-7 flex flex-col gap-5 ${i === 0 ? 'tilt-l' : ''} ${i === 1 ? 'md:mt-8' : ''} ${i === 2 ? 'md:mt-16 tilt-r' : ''}`}
+                className={`card-hard p-6 md:p-7 flex flex-col gap-5 ${i === 1 ? 'md:mt-8' : ''} ${i === 2 ? 'md:mt-16' : ''}`}
               >
-                {i === 1 && <span aria-hidden="true" className="tape tape-top" />}
-                <span className="self-start bg-[#F2B134] text-[#0A1128] text-[15px] font-extrabold tabular-nums px-3 py-1 rounded-full">
+                <span className="self-start bg-[#0A1128] text-[#C6EDDF] text-[15px] font-extrabold tabular-nums px-3 py-1 rounded-full">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <p className="text-[19px] md:text-[21px] font-extrabold leading-[1.45] text-[#0A1128]">{text}</p>
@@ -60,7 +59,7 @@ export default function Gestores() {
             <h2 className="eyebrow text-[#C6EDDF]">Regra de Licenciamento</h2>
           </Reveal>
           <Reveal delay={0.1} className="col-span-12 lg:col-span-9">
-            <p className="border-l-8 border-[#F2B134] pl-6 md:pl-10 text-[20px] md:text-[28px] lg:text-[32px] font-extrabold leading-[1.45] text-[#FDFBF7] max-w-5xl">
+            <p className="border-l-[6px] border-[#C9A46B] pl-6 md:pl-10 text-[20px] md:text-[28px] lg:text-[32px] font-extrabold leading-[1.45] text-[#FDFBF7] max-w-5xl">
               Licença Free: O gestor pode aplicar a metodologia livremente na escola por implementação própria, porém não possui autorização para utilizar o nome, marca ou símbolos do EducaHUB em suas divulgações.
             </p>
           </Reveal>

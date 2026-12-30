@@ -43,20 +43,20 @@ export default function Home() {
         <div className="container-x grid grid-cols-12 lg:gap-x-10 gap-y-10 py-16 md:py-24 items-center">
           <Reveal as="p" className="col-span-12 lg:col-span-7 display-lg text-[#FDFBF7]">
             A proposta é utilizar o contraturno para estruturar o{' '}
-            <span className="text-[#C6EDDF] underline decoration-wavy decoration-[#F2B134] decoration-[3px] underline-offset-[10px]">Hub de Micro-Renda</span>.
+            <span className="text-[#C6EDDF] underline decoration-[#C9A46B] decoration-[3px] underline-offset-[10px]">Hub de Micro-Renda</span>.
           </Reveal>
 
           <Stagger className="col-span-12 lg:col-span-5 lg:col-start-8 flex flex-col gap-4">
             <Item>
-              <Link to="/gestores" className="btn btn-sun w-full">
+              <Link to="/gestores" className="btn btn-mint w-full">
                 Quero adotar na minha escola <ArrowRight size={18} strokeWidth={3} />
               </Link>
             </Item>
             <Item>
-              <Link to="/voluntarios" className="btn btn-mint w-full">Por que ser voluntário?</Link>
+              <Link to="/voluntarios" className="btn border-2 border-[#C6EDDF]/70 text-[#FDFBF7] hover:bg-[#C6EDDF] hover:text-[#0A1128] w-full">Por que ser voluntário?</Link>
             </Item>
             <Item>
-              <Link to="/projeto" className="btn border-2 border-[#C6EDDF] text-[#C6EDDF] hover:bg-[#C6EDDF] hover:text-[#0A1128] w-full">
+              <Link to="/projeto" className="btn border-2 border-[#FDFBF7]/35 text-[#FDFBF7] hover:bg-[#FDFBF7] hover:text-[#0A1128] w-full">
                 Conhecer o projeto <ArrowRight size={18} strokeWidth={3} />
               </Link>
             </Item>

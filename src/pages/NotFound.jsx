@@ -13,9 +13,9 @@ function TapeRoll() {
     >
       <defs>
         <radialGradient id="tapeBody" cx="38%" cy="32%" r="68%">
-          <stop offset="0%" stopColor="#FDE19A" />
-          <stop offset="55%" stopColor="#F2B134" />
-          <stop offset="100%" stopColor="#D3921B" />
+          <stop offset="0%" stopColor="#E4CEAA" />
+          <stop offset="55%" stopColor="#C9A46B" />
+          <stop offset="100%" stopColor="#A6824B" />
         </radialGradient>
         <filter id="tapeShadow" x="-25%" y="-25%" width="150%" height="150%">
           <feDropShadow dx="4" dy="8" stdDeviation="6" floodColor="#0A1128" floodOpacity="0.22" />
@@ -26,8 +26,8 @@ function TapeRoll() {
       <g className="origin-[122px_36px]">
         <path
           d="M 102 18 L 166 4 L 161 14 L 169 22 L 163 31 L 170 39 L 106 52 Z"
-          fill="#F2B134"
-          fillOpacity="0.62"
+          fill="#C9A46B"
+          fillOpacity="0.58"
           stroke="#0A1128"
           strokeWidth="2.5"
           strokeLinejoin="round"
@@ -122,7 +122,7 @@ export default function NotFound() {
           transition={{ duration: DURATION, ease: EASE, delay: 0.2 }}
           className="mt-10"
         >
-          <Link to="/" className="btn btn-sun !w-auto min-w-[200px] shadow-[6px_6px_0_#0A1128]">
+          <Link to="/" className="btn btn-navy !w-auto min-w-[200px] shadow-[6px_6px_0_#C6EDDF]">
             <ArrowLeft size={18} strokeWidth={3} /> Voltar ao início
           </Link>
         </motion.div>

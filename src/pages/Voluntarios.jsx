@@ -13,8 +13,7 @@ export default function Voluntarios() {
             <Item as="h1" className="display-xl">Por que ser voluntário?</Item>
           </Stagger>
           <Reveal delay={0.15} className="col-span-12 lg:col-span-5">
-            <div className="card-hard taped tilt-r bg-[#C6EDDF] p-6 md:p-8">
-              <span aria-hidden="true" className="tape tape-top" />
+            <div className="card-hard bg-[#C6EDDF] p-6 md:p-8">
               <h2 className="eyebrow text-[#0A1128]/80 mb-4">O Papel da Comunidade</h2>
               <p className="text-[22px] md:text-[28px] font-extrabold leading-[1.3] tracking-tight text-[#0A1128]">
                 A comunidade investindo tempo nela mesma.
@@ -35,7 +34,7 @@ export default function Voluntarios() {
               <p className="text-[18px] md:text-[20px] text-[#FDFBF7] font-bold leading-[1.6]">
                 O resultado prático vem na hora. O jovem continua estudando, passa a gerar renda lícita e fica blindado contra o aliciamento das ruas. De quebra, o comerciante capacita alguém que amanhã pode virar seu próprio Jovem Aprendiz.
               </p>
-              <a href="/guia-voluntario.pdf" download="EducaHUB_Guia_Voluntario.pdf" className="btn btn-sun">
+              <a href="/guia-voluntario.pdf" download="EducaHUB_Guia_Voluntario.pdf" className="btn btn-mint">
                 Baixe o Guia do Voluntário <Download size={20} strokeWidth={2.5} className="shrink-0" />
               </a>
             </div>

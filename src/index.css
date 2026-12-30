@@ -1,10 +1,11 @@
 @import "tailwindcss";
+@import "./craft.css";
 
 /* ── Tokens ──────────────────────────────────────────────────────────────
-   Identidade: navy + mint + creme (mantida).
-   Acento funcional ÚNICO: --color-brand-sun (âmbar). Uso restrito a:
-   CTA primário, números/dados, estado ativo e fio condutor (barra de progresso).
-   Âmbar nunca é texto sobre creme (contraste); só preenchimento com navy, ou texto sobre navy. */
+   Identidade (~85% institucional editorial): navy + mint + creme.
+   Acento quente dessaturado (--color-brand-warm): usado APENAS em micro-detalhes
+   (filetes, sublinhado, marcador, barra de progresso, foco) e na fita dos
+   3 momentos de assinatura em craft.css. Nunca é preenchimento de botão ou fundo de seção. */
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --color-brand-mint: #C6EDDF;
@@ -13,7 +14,8 @@
   --color-brand-navy-2: #141E3D;
   --color-brand-bg: #FDFBF7;
   --color-brand-paper: #F3EFE6;
-  --color-brand-sun: #F2B134;
+  --color-brand-sun: #C9A46B;
+  --color-brand-warm: #C9A46B;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -38,7 +40,7 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
 
 :focus-visible {
-  outline: 3px solid var(--color-brand-sun);
+  outline: 3px solid var(--color-brand-warm);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -79,34 +81,48 @@ p { text-wrap: pretty; }
   font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
 }
 .eyebrow::before {
-  content: ""; width: 1.75rem; height: 3px; background: var(--color-brand-sun); flex: none;
+  content: ""; width: 1.75rem; height: 2px; background: var(--color-brand-warm); flex: none;
 }
 
 /* ── Superfícies com profundidade ────────────────────────────────────── */
 .surface-paper {
+  position: relative; isolation: isolate;
   background-color: var(--color-brand-paper);
-  background-image: radial-gradient(rgba(10, 17, 40, 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(rgba(10, 17, 40, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.surface-paper::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60rem 28rem at 92% -10%, rgba(201, 164, 107, 0.14), transparent 60%),
+    radial-gradient(52rem 32rem at -8% 110%, rgba(198, 237, 223, 0.65), transparent 60%);
 }
 .surface-mint { background-color: var(--color-brand-mint-soft); }
 .surface-navy {
+  position: relative; isolation: isolate;
   background-color: var(--color-brand-navy);
   background-image:
     linear-gradient(rgba(198, 237, 223, 0.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(198, 237, 223, 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
 }
+.surface-navy::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(46rem 26rem at 85% 0%, rgba(198, 237, 223, 0.10), transparent 65%);
+}
+
 .card-hard {
   background: var(--color-brand-bg);
   border: 2px solid var(--color-brand-navy);
   border-radius: 1.25rem;
   box-shadow: 8px 8px 0 var(--color-brand-navy);
+  transition: transform .35s var(--ease-out-soft), box-shadow .35s var(--ease-out-soft);
 }
 @media (max-width: 639px) {
   .card-hard { box-shadow: 5px 5px 0 var(--color-brand-navy); }
 }
 
-/* ── Botões (alvo ≥ 48px) ───────────────────────────────────────────── */
+/* ── Botões (alvo ≥ 48px, paleta estritamente institucional) ─────────── */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   min-height: 52px; padding: 0.85rem 1.75rem; border-radius: 999px;
@@ -114,8 +130,6 @@ p { text-wrap: pretty; }
   transition: background-color .25s var(--ease-out-soft), color .25s var(--ease-out-soft), transform .25s var(--ease-out-soft);
 }
 .btn:active { transform: scale(0.97); }
-.btn-sun { background: var(--color-brand-sun); color: var(--color-brand-navy); }
-.btn-sun:hover { background: #f7c35f; }
 .btn-navy { background: var(--color-brand-navy); color: var(--color-brand-mint); }
 .btn-navy:hover { background: var(--color-brand-navy-2); }
 .btn-mint { background: var(--color-brand-mint); color: var(--color-brand-navy); }
@@ -126,23 +140,8 @@ p { text-wrap: pretty; }
   .btn { width: 100%; }
 }
 
-/* ── Acabamento: profundidade e microinterações ─────────────────────── */
-.surface-paper { position: relative; isolation: isolate; }
-.surface-paper::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(60rem 28rem at 92% -10%, rgba(242, 177, 52, 0.20), transparent 60%),
-    radial-gradient(52rem 32rem at -8% 110%, rgba(198, 237, 223, 0.75), transparent 60%);
-}
-.surface-navy { position: relative; isolation: isolate; }
-.surface-navy::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(46rem 26rem at 85% 0%, rgba(198, 237, 223, 0.10), transparent 65%);
-}
-
-.card-hard { transform: rotate(var(--tilt, 0deg)); transition: transform .35s var(--ease-out-soft), box-shadow .35s var(--ease-out-soft); }
 @media (hover: hover) {
-  .card-hard:hover { transform: translate(-3px, -3px) rotate(0deg); box-shadow: 11px 11px 0 var(--color-brand-navy); }
+  .card-hard:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--color-brand-navy); }
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(0) scale(0.97); }
   .btn svg { transition: transform .3s var(--ease-out-soft); }
@@ -153,7 +152,7 @@ p { text-wrap: pretty; }
 .nav-link { position: relative; }
 .nav-link::after {
   content: ""; position: absolute; left: 1rem; right: 1rem; bottom: 7px; height: 2px;
-  background: var(--color-brand-sun); transform: scaleX(0); transform-origin: left;
+  background: var(--color-brand-warm); transform: scaleX(0); transform-origin: left;
   transition: transform .35s var(--ease-out-soft);
 }
 @media (hover: hover) { .nav-link:not([aria-current]):hover::after { transform: scaleX(1); } }
@@ -163,45 +162,4 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .card-hard, .btn, .btn svg, .nav-link::after { transition: none; }
   .card-hard:hover, .btn:hover, .btn:hover svg { transform: none; }
-}
-/* ── Colagem de caderno: fita adesiva (CSS puro, uso pontual) ───────── */
-.taped { position: relative; }
-.tape {
-  position: absolute; z-index: 2; width: 7rem; height: 2rem; pointer-events: none;
-  background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,0.10) 0 6px, rgba(255,255,255,0) 6px 12px),
-    linear-gradient(180deg, rgba(242, 177, 52, 0.72), rgba(242, 177, 52, 0.55));
-  box-shadow: 0 2px 6px rgba(10, 17, 40, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-  /* bordas serrilhadas nas pontas, como fita rasgada */
-  clip-path: polygon(0 0, 4% 12%, 0 25%, 4% 38%, 0 50%, 4% 62%, 0 75%, 4% 88%, 0 100%, 100% 100%, 96% 88%, 100% 75%, 96% 62%, 100% 50%, 96% 38%, 100% 25%, 96% 12%, 100% 0);
-}
-.tape-tl { top: -0.9rem; left: -1.75rem; transform: rotate(-38deg); }
-.tape-tr { top: -0.9rem; right: -1.75rem; transform: rotate(38deg); }
-.tape-top { top: -1rem; left: 50%; margin-left: -3.5rem; transform: rotate(-3deg); }
-.photo-taped {
-  background: #FFFFFF; padding: 0.9rem 0.9rem 4.5rem; border-radius: 3px;
-  box-shadow: 0 1px 1px rgba(10,17,40,.12), 0 4px 8px rgba(10,17,40,.12), 0 14px 24px -6px rgba(10,17,40,.25), 0 34px 50px -20px rgba(10,17,40,.35);
-  transform: rotate(2.5deg);
-  transition: transform .5s var(--ease-out-soft);
-}
-@media (hover: hover) { .photo-taped:hover { transform: rotate(0.5deg) translateY(-3px); } }
-@media (prefers-reduced-motion: reduce) { .photo-taped { transition: none; } }
-/* imperfeição intencional: inclinação mínima, só em cards pontuais */
-.tilt-l { --tilt: -0.9deg; }
-.tilt-r { --tilt: 0.9deg; }
-@media (prefers-reduced-motion: reduce) { .card-hard:hover { transform: rotate(var(--tilt, 0deg)); } }
-
-/* Polaroid: anotação manuscrita + folha de caderno ao fundo */
-.polaroid-note {
-  position: absolute; left: 1rem; right: 1rem; bottom: 0.9rem;
-  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive; font-weight: 600;
-  font-size: 1.5rem; line-height: 1.1; color: #0A1128; text-align: center; transform: rotate(-1.2deg);
-}
-.notebook-sheet {
-  position: absolute; inset: -1.5rem -1.25rem -1rem -1.5rem; z-index: -1; transform: rotate(-4deg);
-  background:
-    linear-gradient(90deg, transparent 2.6rem, rgba(220, 80, 80, 0.45) 2.6rem 2.7rem, transparent 2.7rem),
-    repeating-linear-gradient(180deg, #FFFFFF 0 1.55rem, rgba(60, 110, 190, 0.28) 1.55rem 1.65rem);
-  border-radius: 3px;
-  box-shadow: 0 1px 1px rgba(10,17,40,.1), 0 10px 18px -8px rgba(10,17,40,.25), 0 28px 40px -22px rgba(10,17,40,.3);
 }

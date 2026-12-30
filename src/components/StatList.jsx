@@ -16,10 +16,10 @@ export default function StatList({ stats, tone = 'light' }) {
         >
           <span
             className={`font-extrabold tracking-tight leading-none text-[clamp(2rem,1.4rem+2vw,3rem)] ${
-              dark ? 'text-[#F2B134]' : 'text-[#0A1128]'
+              dark ? 'text-[#C9A46B]' : 'text-[#0A1128]'
             }`}
           >
-            {!dark && <span className="block h-1.5 w-10 bg-[#F2B134] mb-3" aria-hidden="true" />}
+            {!dark && <span className="block h-[4px] w-10 bg-[#C9A46B] mb-3" aria-hidden="true" />}
             {s.count ? <CountUp to={s.count.to} prefix={s.count.prefix} suffix={s.count.suffix} /> : s.value}
           </span>
           <span className={`text-[16px] font-bold leading-snug ${dark ? 'text-[#FDFBF7]' : 'text-[#0A1128]/80'}`}>
