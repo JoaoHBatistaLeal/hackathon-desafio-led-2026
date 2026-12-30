@@ -31,7 +31,8 @@ export default function Home() {
           </Stagger>
 
           <Reveal delay={0.15} className="col-span-12 lg:col-span-4 lg:mt-24">
-            <div className="card-hard px-6 sm:px-8 py-4">
+            <div className="card-hard taped px-6 sm:px-8 py-4">
+              <span aria-hidden="true" className="tape tape-top" />
               <StatList stats={stats} />
             </div>
           </Reveal>

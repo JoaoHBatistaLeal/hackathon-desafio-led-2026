@@ -164,3 +164,25 @@ p { text-wrap: pretty; }
   .card-hard, .btn, .btn svg, .nav-link::after { transition: none; }
   .card-hard:hover, .btn:hover, .btn:hover svg { transform: none; }
 }
+/* ── Colagem de caderno: fita adesiva (CSS puro, uso pontual) ───────── */
+.taped { position: relative; }
+.tape {
+  position: absolute; z-index: 2; width: 7rem; height: 2rem; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.10) 0 6px, rgba(255,255,255,0) 6px 12px),
+    linear-gradient(180deg, rgba(242, 177, 52, 0.72), rgba(242, 177, 52, 0.55));
+  box-shadow: 0 2px 6px rgba(10, 17, 40, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  /* bordas serrilhadas nas pontas, como fita rasgada */
+  clip-path: polygon(0 0, 4% 12%, 0 25%, 4% 38%, 0 50%, 4% 62%, 0 75%, 4% 88%, 0 100%, 100% 100%, 96% 88%, 100% 75%, 96% 62%, 100% 50%, 96% 38%, 100% 25%, 96% 12%, 100% 0);
+}
+.tape-tl { top: -0.9rem; left: -1.75rem; transform: rotate(-38deg); }
+.tape-tr { top: -0.9rem; right: -1.75rem; transform: rotate(38deg); }
+.tape-top { top: -1rem; left: 50%; margin-left: -3.5rem; transform: rotate(-3deg); }
+.photo-taped {
+  background: #FFFFFF; padding: 0.75rem 0.75rem 2.25rem; border-radius: 4px;
+  box-shadow: 0 18px 30px -14px rgba(10, 17, 40, 0.45), 0 2px 4px rgba(10, 17, 40, 0.15);
+  transform: rotate(2.5deg);
+  transition: transform .5s var(--ease-out-soft);
+}
+@media (hover: hover) { .photo-taped:hover { transform: rotate(0.5deg) translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .photo-taped { transition: none; } }

@@ -48,13 +48,14 @@ export default function Idealizador() {
           </Stagger>
 
           <Reveal delay={0.1} className="col-span-12 lg:col-span-5 order-1 lg:order-2">
-            <div className="relative max-w-[26rem] mx-auto lg:ml-auto lg:mr-0">
-              <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6 rounded-[1.75rem] bg-[#F2B134]" />
+            <div className="max-w-[26rem] mx-auto lg:ml-auto lg:mr-[1.25rem] taped photo-taped">
+              <span aria-hidden="true" className="tape tape-top" />
               <img
                 src={fotoJoao}
                 alt="João Batista Leal"
-                className="relative w-full aspect-[4/5] object-cover rounded-[1.75rem] border-2 border-[#0A1128]"
+                className="w-full aspect-[4/5] object-cover rounded-[2px]"
               />
+              <p className="absolute left-0 right-0 bottom-2 text-center text-[13px] font-extrabold tracking-widest uppercase text-[#0A1128]/70">João Leal</p>
             </div>
           </Reveal>
         </div>
@@ -73,10 +74,10 @@ export default function Idealizador() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`group h-full min-h-[44px] flex flex-col justify-between gap-6 rounded-2xl p-5 md:p-7 border-2 transition-colors ${
-                    f.last ? 'bg-[#F2B134] border-[#F2B134] text-[#0A1128]' : 'border-[#C6EDDF]/30 text-[#FDFBF7] hover:border-[#C6EDDF]'
+                    f.last ? 'taped bg-[#F2B134] border-[#F2B134] text-[#0A1128]' : 'border-[#C6EDDF]/30 text-[#FDFBF7] hover:border-[#C6EDDF]'
                   }`}
                 >
-                  <span className="font-extrabold tracking-tighter leading-none text-[clamp(2.75rem,1.5rem+5vw,5.5rem)] tabular-nums">{f.n}</span>
+                  {f.last && <span aria-hidden="true" className="tape tape-top !bg-[#C6EDDF]/80" />}                  <span className="font-extrabold tracking-tighter leading-none text-[clamp(2.75rem,1.5rem+5vw,5.5rem)] tabular-nums">{f.n}</span>
                   <span className="flex items-center justify-between gap-2 text-[15px] font-extrabold">
                     <span>{f.t}<span className="block text-[13px] font-bold opacity-80">{f.cta}</span></span>
                     <ExternalLink size={18} strokeWidth={3} className="shrink-0" />
