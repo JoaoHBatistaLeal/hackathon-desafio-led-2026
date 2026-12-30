@@ -1,56 +1,70 @@
-import { motion } from 'framer-motion';
 import { Download } from 'lucide-react';
+import { Reveal, Stagger, Item } from '../components/Reveal';
+
+const viability = [
+  'Custo de implantação quase zero.',
+  'Uso inteligente do espaço que a escola já tem ocioso no contraturno.',
+  'Metodologia 100% documentada para qualquer gestor conseguir rodar o projeto do zero, independente da região.',
+];
 
 export default function Gestores() {
   return (
-    <div className="flex flex-col justify-center w-full min-h-[calc(100vh-80px)] items-center bg-[#FDFBF7] overflow-x-hidden">
-      <div className="w-full max-w-7xl px-6 md:px-10 py-24 grid grid-cols-12 gap-10 md:gap-16 items-start">
-        
-        {/* Left Side: Massive Heading and Action */}
-        <div className="col-span-12 lg:col-span-6 flex flex-col gap-10 lg:pr-10 pb-10 lg:pb-0 min-w-0">
-          <h1 className="text-[36px] sm:text-[40px] md:text-[64px] font-extrabold text-[#0A1128] leading-[1.05] tracking-tight break-words">
-            Adote o EducaHUB na sua rede <span className="text-[#C6EDDF] bg-[#0A1128] px-2 rounded-sm inline-block">pública</span> ou privada.
-          </h1>
-
-          <motion.a
-            href="/manual-gestores.pdf"
-            download="EducaHUB_Manual_Gestores.pdf"
-            whileHover={{ scale: 0.98 }}
-            whileTap={{ scale: 0.95 }}
-            className="w-fit max-w-full bg-[#C6EDDF] text-[#0A1128] font-extrabold px-6 sm:px-8 py-4 sm:py-5 rounded-full text-[15px] flex items-center justify-center gap-3 transition-colors mt-4 shadow-none"
-          >
-            Download da Cartilha PDF <Download size={20} strokeWidth={2.5} className="shrink-0" />
-          </motion.a>
+    <>
+      <section className="surface-paper">
+        <div className="container-x grid grid-cols-12 lg:gap-x-10 gap-y-10 py-14 md:py-20 lg:py-24 items-end">
+          <Stagger className="col-span-12 lg:col-span-8 flex flex-col gap-6">
+            <Item as="p" className="eyebrow text-[#0A1128]/75">Gestores</Item>
+            <Item as="h1" className="display-xl">
+              Adote o EducaHUB na sua rede{' '}
+              <span className="text-[#C6EDDF] bg-[#0A1128] px-2 rounded-sm box-decoration-clone">pública</span> ou privada.
+            </Item>
+          </Stagger>
+          <Reveal delay={0.15} className="col-span-12 lg:col-span-4 flex lg:justify-end">
+            <a
+              href="/manual-gestores.pdf"
+              download="EducaHUB_Manual_Gestores.pdf"
+              className="btn btn-navy w-full lg:w-auto shadow-[6px_6px_0_#C6EDDF]"
+            >
+              Download da Cartilha PDF <Download size={20} strokeWidth={2.5} className="shrink-0" />
+            </a>
+          </Reveal>
         </div>
+      </section>
 
-        {/* Right Side: Copy and Licensing without cards */}
-        <div className="col-span-12 lg:col-span-6 flex flex-col gap-12 lg:mt-4 lg:pl-10">
-          
-          <div className="flex flex-col gap-8">
-            <h2 className="text-[13px] font-extrabold text-[#0A1128]/50 uppercase tracking-widest pb-4">
-              Viabilidade e Execução
-            </h2>
-            <div className="text-[20px] md:text-[24px] text-[#0A1128] font-extrabold leading-[1.6] space-y-6">
-              <p>Custo de implantação quase zero.</p>
-              <p>Uso inteligente do espaço que a escola já tem ocioso no contraturno.</p>
-              <p>Metodologia 100% documentada para qualquer gestor conseguir rodar o projeto do zero, independente da região.</p>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-8 mt-4 pt-10">
-            <h2 className="text-[13px] font-extrabold text-[#0A1128]/50 uppercase tracking-widest">
-              Regra de Licenciamento
-            </h2>
-            {/* NO CARD. Just thick border and bold typography */}
-            <div className="border-l-8 border-[#C6EDDF] pl-6 py-2">
-              <p className="text-[18px] md:text-[20px] text-[#0A1128] font-extrabold leading-[1.6]">
-                Licença Free: O gestor pode aplicar a metodologia livremente na escola por implementação própria, porém não possui autorização para utilizar o nome, marca ou símbolos do EducaHUB em suas divulgações.
-              </p>
-            </div>
-          </div>
-          
+      <section className="bg-[#FDFBF7]">
+        <div className="container-x grid grid-cols-12 lg:gap-x-10 gap-y-10 py-14 md:py-20">
+          <Reveal className="col-span-12 lg:col-span-3">
+            <h2 className="eyebrow text-[#0A1128]/75 lg:sticky lg:top-28">Viabilidade e Execução</h2>
+          </Reveal>
+          <Stagger as="ol" className="col-span-12 lg:col-span-9 grid md:grid-cols-3 items-start gap-5 md:gap-6 list-none p-0 m-0">
+            {viability.map((text, i) => (
+              <Item
+                as="li"
+                key={i}
+                className={`card-hard p-6 md:p-7 flex flex-col gap-5 ${i === 1 ? 'md:mt-8' : ''} ${i === 2 ? 'md:mt-16' : ''}`}
+              >
+                <span className="self-start bg-[#0A1128] text-[#C6EDDF] text-[15px] font-extrabold tabular-nums px-3 py-1 rounded-full">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p className="text-[19px] md:text-[21px] font-extrabold leading-[1.45] text-[#0A1128]">{text}</p>
+              </Item>
+            ))}
+          </Stagger>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="surface-navy">
+        <div className="container-x grid grid-cols-12 lg:gap-x-10 gap-y-6 py-14 md:py-20">
+          <Reveal className="col-span-12 lg:col-span-3">
+            <h2 className="eyebrow text-[#C6EDDF]">Regra de Licenciamento</h2>
+          </Reveal>
+          <Reveal delay={0.1} className="col-span-12 lg:col-span-9">
+            <p className="border-l-[6px] border-[#C9A46B] pl-6 md:pl-10 text-[20px] md:text-[28px] lg:text-[32px] font-extrabold leading-[1.45] text-[#FDFBF7] max-w-5xl">
+              Licença Free: O gestor pode aplicar a metodologia livremente na escola por implementação própria, porém não possui autorização para utilizar o nome, marca ou símbolos do EducaHUB em suas divulgações.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }

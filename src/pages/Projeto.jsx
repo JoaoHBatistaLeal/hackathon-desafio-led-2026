@@ -1,298 +1,213 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
 import { ExternalLink, ArrowRight, ArrowDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Reveal, Stagger, Item } from '../components/Reveal';
+import { EASE, DURATION } from '../components/motionTokens';
+import StatList from '../components/StatList';
+
+const heroStats = [
+  { value: '85%', count: { to: 85, suffix: '%' }, label: 'de presença nas aulas regulares para participar do Hub' },
+  { value: '2 a 4 h', label: 'por bloco de voluntariado' },
+];
+
+const evidences = [
+  { n: 1, href: 'https://www.instagram.com/reel/C3-gzSTr_OL/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==' },
+  { n: 2, href: 'https://www.instagram.com/reel/DA1A1MaxjIP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==' },
+  { n: 3, href: 'https://www.instagram.com/reel/DIjedNAx_J1/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==' },
+];
+
+const projections = [
+  { text: 'Como o jovem ainda não tem idade para o ensino técnico formal, o Hub de Micro-Renda Escolar utiliza o espaço da escola no contraturno como um polo de serviços.' },
+  { text: 'Profissionais da vizinhança ensinam ofícios rápidos aos alunos, como aplicação de película de celular ou design de sobrancelha.' },
+  { text: 'Os estudantes aplicam esse aprendizado cobrando preços populares na própria comunidade, gerando renda lícita imediata.' },
+  { text: 'As matérias regulares ganham aplicação imediata. A matemática serve para estruturar o fluxo de caixa e precificar o trabalho, enquanto o português melhora o atendimento e a divulgação digital.' },
+  { text: 'Para blindar o jovem contra o aliciamento e a evasão, a participação no Hub exige 85% de presença nas aulas regulares.', hi: true },
+  { text: 'A regra de retenção prevê flexibilidade. Faltas justificadas por saúde ou urgências familiares graves são acolhidas para garantir que o aluno não perca sua fonte de renda lícita quando mais precisa.' },
+  { text: 'O foco central é manter o aluno estudando, sem excluí-lo.', hi: true },
+];
+
+const chip = 'bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-1.5 py-0.5 rounded-sm underline decoration-2 underline-offset-4';
+
+function Projection({ text, hi }) {
+  const ref = useRef(null);
+  const focus = useInView(ref, { margin: '-42% 0px -42% 0px' });
+  return (
+    <Item as="li" className="relative">
+      <span aria-hidden="true" className={`absolute -left-5 lg:-left-[3.4rem] top-[0.55em] h-[2px] bg-[#C9A46B] origin-left transition-all duration-500 ease-out ${focus ? 'w-4 lg:w-10 opacity-100' : 'w-1.5 opacity-50'}`} />
+      <p ref={ref} className={`text-[20px] md:text-[26px] leading-[1.5] font-bold ${hi ? 'text-[#C6EDDF] font-extrabold' : 'text-[#FDFBF7]'}`}>{text}</p>
+    </Item>
+  );
+}
 
 export default function Projeto() {
   const { scrollYProgress } = useScroll();
-  
-  const scalePrompt = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
-  const opacityPrompt = useTransform(scrollYProgress, [0, 0.08], [1, 0]);
-
-  const refHeader = useRef(null);
-  const { scrollYProgress: scrollProgHeader } = useScroll({
-    target: refHeader,
-    offset: ["start start", "end start"]
-  });
-  const yHeaderTitle = useTransform(scrollProgHeader, [0, 1], [0, -200]);
-
-  const refVal = useRef(null);
-  const { scrollYProgress: scrollProgVal } = useScroll({
-    target: refVal,
-    offset: ["start end", "center center"]
-  });
-  
-  const yValText = useTransform(scrollProgVal, [0, 0.6], [100, 0]);
-  
-  const scaleYBorder = useTransform(scrollProgVal, [0.2, 0.7], [0, 1]);
-  const xLink1 = useTransform(scrollProgVal, [0.4, 0.7], [50, 0]);
-  const xLink2 = useTransform(scrollProgVal, [0.5, 0.8], [50, 0]);
-  const xLink3 = useTransform(scrollProgVal, [0.6, 0.9], [50, 0]);
-
-  const textViewportProps = {
-    initial: { opacity: 0.1, y: 20 },
-    whileInView: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, ease: "easeOut" },
-    viewport: { once: false, margin: "-20% 0px -20% 0px" }
-  };
-
-  const refLed = useRef(null);
-  const { scrollYProgress: scrollProgLed } = useScroll({
-    target: refLed,
-    offset: ["start end", "end center"]
-  });
-
-  const scaleLedBlock = useTransform(scrollProgLed, [0, 1], [0.8, 1.1]);
-  const yLedBtn = useTransform(scrollProgLed, [0, 1], [40, 0]);
+  // Fio condutor: barra de progresso (âmbar), suavizada.
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
+  // Dica de scroll some cedo, sem escala (só opacidade).
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.05], [1, 0]);
 
   return (
-    <div className="w-full relative bg-[#FDFBF7] overflow-x-hidden">
-      
-      <motion.div 
-        style={{ scaleX: scrollYProgress }}
-        className="fixed top-0 left-0 h-1 bg-[#C6EDDF] w-full z-50 origin-left will-change-transform"
+    <div className="w-full relative">
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progress }}
+        className="fixed top-[80px] left-0 h-[3px] bg-[#C9A46B] w-full z-40 origin-left will-change-transform"
       />
 
-      <motion.div 
-        style={{ scale: scalePrompt, opacity: opacityPrompt }}
-        className="fixed bottom-10 right-10 lg:right-16 z-40 flex flex-col items-center gap-2 will-change-transform origin-bottom pointer-events-none"
+      <motion.div
+        aria-hidden="true"
+        style={{ opacity: hintOpacity }}
+        className="hidden md:flex fixed bottom-8 right-8 z-30 items-center gap-2 pointer-events-none"
       >
-        <span className="text-[#0A1128] font-extrabold text-[12px] uppercase tracking-widest bg-white/80 px-2 py-1 backdrop-blur-sm rounded-md shadow-sm">
+        <span className="text-[#0A1128] font-extrabold text-[13px] uppercase tracking-widest bg-white/90 px-3 py-2 backdrop-blur-sm rounded-md shadow-sm">
           Role para Explorar
         </span>
-        <motion.div 
-          animate={{ y: [0, 8, 0] }} 
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+        <motion.span
+          animate={{ y: [0, 6, 0] }}
+          transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
           className="text-[#0A1128] bg-white p-2 rounded-full shadow-md"
         >
           <ArrowDown size={18} strokeWidth={3} />
-        </motion.div>
+        </motion.span>
       </motion.div>
 
-      <section ref={refHeader} className="w-full relative h-[60vh] flex items-center justify-center bg-[#FDFBF7] overflow-hidden">
-        <div className="w-full max-w-7xl px-6 md:px-10 grid grid-cols-12 gap-8 items-end relative z-10">
-          <div className="col-span-12 md:col-span-8 overflow-hidden py-4">
-            <motion.h1 
-              style={{ y: yHeaderTitle }} 
-              className="text-[48px] md:text-[80px] font-extrabold text-[#0A1128] tracking-tight leading-[1] will-change-transform"
-            >
-              Conheça o Projeto
-            </motion.h1>
-          </div>
-          <div className="col-span-12 md:col-span-4 flex md:justify-end overflow-hidden py-4">
-          </div>
-        </div>
-      </section>
-
-      <section ref={refVal} className="w-full py-32 flex justify-center bg-[#FDFBF7] relative z-20 overflow-hidden">
-        <div className="w-full max-w-7xl px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
-          
-          <div className="col-span-1 md:col-span-7 flex flex-col justify-center">
-             <h2 className="text-[13px] font-extrabold text-[#0A1128]/50 uppercase tracking-widest mb-6">
-              Inspiração
-             </h2>
-             <div className="overflow-hidden py-4">
-               <motion.p 
-                style={{ y: yValText }}
-                className="text-[20px] lg:text-[28px] text-[#0A1128] font-extrabold leading-[1.5] w-full will-change-transform break-words"
-              >
-                A inspiração para o LED surgiu da minha vivência como aluno no Ensino Médio do{' '}
-                <a 
-                  href="https://www.colegioeducar.org/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-1.5 py-0.5 rounded-sm whitespace-nowrap inline-flex items-center gap-1 underline decoration-2 underline-offset-4"
-                >
-                  Colégio Educar <ExternalLink size={20} strokeWidth={2.5} />
-                </a>, em Guarulhos. Na época, utilizamos a eletiva de empreendedorismo para estruturar campanhas e vender doces em prol do{' '}
-                <a 
-                  href="https://nucleobatuira.org.br/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-1.5 py-0.5 rounded-sm whitespace-nowrap inline-flex items-center gap-1 underline decoration-2 underline-offset-4"
-                >
-                  Núcleo Batuíra <ExternalLink size={20} strokeWidth={2.5} />
-                </a>. Ver o valor que nós mesmos arrecadamos se transformar em doações na Páscoa Solidária e no Dia das Crianças trouxe uma nova perspectiva sobre mobilização. Essa dinâmica evidenciou que a estrutura escolar, somada à dedicação dos alunos, gera resultados concretos. Como{' '}
-                <Link 
-                  to="/idealizador" 
-                  className="bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-2 py-0.5 rounded-sm whitespace-nowrap inline-flex items-center underline decoration-2 underline-offset-4"
-                >
-                  idealizador
-                </Link>
-                , essa experiência me impulsionou a desenhar um novo formato de apoio à comunidade, estruturando um ecossistema que movimenta toda a vizinhança, seja por meio da prestação de serviços ou pelo{' '}
-                <Link 
-                  to="/voluntarios" 
-                  className="bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-2 py-0.5 rounded-sm whitespace-nowrap inline-flex items-center underline decoration-2 underline-offset-4"
-                >
-                  voluntariado
-                </Link>
-                , mantendo sempre o empreendedorismo como pilar central.
-              </motion.p>
-             </div>
-          </div>
-          
-          <div className="col-span-1 md:col-span-5 flex flex-col justify-center gap-6 relative pl-8 lg:pl-12">
-            <motion.div 
-              style={{ scaleY: scaleYBorder }} 
-              className="absolute left-0 top-0 bottom-0 w-2 lg:w-3 bg-[#C6EDDF] origin-top will-change-transform"
-            />
-            
-            <p className="text-[14px] font-extrabold text-[#0A1128] tracking-widest uppercase mt-4">
-              Evidências Visuais de como foi validado
-            </p>
-
-            <div className="flex flex-col gap-5 overflow-hidden py-4 border-l border-transparent">
-              <motion.a 
-                style={{ x: xLink1 }}
-                href="https://www.instagram.com/reel/C3-gzSTr_OL/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" 
-                className="inline-flex items-center gap-3 text-[18px] font-extrabold text-[#0A1128] hover:text-[#C6EDDF] transition-colors w-fit will-change-transform"
-              >
-                <ExternalLink size={20} strokeWidth={3} /> Ver Evidência 1
-              </motion.a>
-              <motion.a 
-                style={{ x: xLink2 }}
-                href="https://www.instagram.com/reel/DA1A1MaxjIP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" 
-                className="inline-flex items-center gap-3 text-[18px] font-extrabold text-[#0A1128] hover:text-[#C6EDDF] transition-colors w-fit will-change-transform"
-              >
-                <ExternalLink size={20} strokeWidth={3} /> Ver Evidência 2
-              </motion.a>
-              <motion.a 
-                style={{ x: xLink3 }}
-                href="https://www.instagram.com/reel/DIjedNAx_J1/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" 
-                className="inline-flex items-center gap-3 text-[18px] font-extrabold text-[#0A1128] hover:text-[#C6EDDF] transition-colors w-fit will-change-transform"
-              >
-                <ExternalLink size={20} strokeWidth={3} /> Ver Evidência 3
-              </motion.a>
+      {/* 1. Abertura */}
+      <section className="surface-paper">
+        <div className="container-x grid grid-cols-12 lg:gap-x-10 gap-y-10 py-14 md:py-20 lg:py-24 items-end">
+          <Stagger className="col-span-12 lg:col-span-7 flex flex-col gap-6">
+            <Item as="p" className="eyebrow text-[#0A1128]/75">O Projeto</Item>
+            <Item as="h1" className="display-xl">Conheça o Projeto</Item>
+          </Stagger>
+          <Reveal delay={0.15} className="col-span-12 lg:col-span-5">
+            <div className="card-hard px-6 sm:px-8 py-4">
+              <StatList stats={heroStats} />
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="w-full max-w-full overflow-hidden py-32 bg-[#0A1128] relative">
-        <div className="w-full pt-32">
-          <div className="w-full max-w-7xl px-6 md:px-10 mx-auto flex flex-col lg:flex-row gap-10 md:gap-16 items-start">
-            
-            <div className="w-full lg:w-1/3 shrink-0 h-full">
-              <div className="flex flex-col gap-8">
-                <h2 className="text-[13px] font-extrabold text-[#C6EDDF]/50 uppercase tracking-widest">
-                  Contexto e Dados
-                </h2>
-                <p className="text-[20px] text-[#FDFBF7] font-bold leading-[1.6] break-words">
-                  Segundo o IBGE, a necessidade de trabalhar e o desinteresse são os principais motivos para o abandono do ensino público. A solução precisa resolver o aspecto financeiro e dar sentido prático aos estudos simultaneamente.
-                </p>
-                <a 
-                  href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28286-necessidade-de-trabalhar-e-desinteresse-sao-principais-motivos-para-abandono-escolar" 
-                  target="_blank" rel="noopener noreferrer" 
-                  className="mt-4 inline-flex items-center gap-2 text-[15px] font-extrabold text-[#0A1128] bg-[#C6EDDF] hover:bg-[#FDFBF7] px-6 py-4 rounded-full transition-colors w-fit"
-                >
-                  Matéria do IBGE <ArrowRight size={16} strokeWidth={3} />
-                </a>
+      {/* 2. Inspiração + evidências */}
+      <section className="bg-[#FDFBF7]">
+        <div className="container-x grid grid-cols-12 lg:gap-x-10 gap-y-12 py-16 md:py-24">
+          <div className="col-span-12 lg:col-span-8 flex flex-col gap-6">
+            <Reveal as="h2" className="eyebrow text-[#0A1128]/75">Inspiração</Reveal>
+            <Reveal as="p" delay={0.05} className="text-[20px] lg:text-[28px] text-[#0A1128] font-extrabold leading-[1.55]">
+              A inspiração para o LED surgiu da minha vivência como aluno no Ensino Médio do{' '}
+              <a href="https://www.colegioeducar.org/" target="_blank" rel="noopener noreferrer" className={`${chip} whitespace-nowrap inline-flex items-center gap-1`}>
+                Colégio Educar <ExternalLink size={20} strokeWidth={2.5} />
+              </a>, em Guarulhos. Na época, utilizamos a eletiva de empreendedorismo para estruturar campanhas e vender doces em prol do{' '}
+              <a href="https://nucleobatuira.org.br/" target="_blank" rel="noopener noreferrer" className={`${chip} whitespace-nowrap inline-flex items-center gap-1`}>
+                Núcleo Batuíra <ExternalLink size={20} strokeWidth={2.5} />
+              </a>. Ver o valor que nós mesmos arrecadamos se transformar em doações na Páscoa Solidária e no Dia das Crianças trouxe uma nova perspectiva sobre mobilização. Essa dinâmica evidenciou que a estrutura escolar, somada à dedicação dos alunos, gera resultados concretos. Como{' '}
+              <Link to="/idealizador" className={chip}>idealizador</Link>
+              , essa experiência me impulsionou a desenhar um novo formato de apoio à comunidade, estruturando um ecossistema que movimenta toda a vizinhança, seja por meio da prestação de serviços ou pelo{' '}
+              <Link to="/voluntarios" className={chip}>voluntariado</Link>
+              , mantendo sempre o empreendedorismo como pilar central.
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.1} className="col-span-12 lg:col-span-4 lg:mt-14">
+            <div className="card-hard">
+              <div className="relative overflow-hidden rounded-t-[1.1rem] p-6 md:p-7 border-b-2 border-[#0A1128] bg-[#C6EDDF]">
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: DURATION, ease: EASE }}
+                  className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#C9A46B] origin-top"
+                />
+                <p className="eyebrow text-[#0A1128]">Evidências Visuais de como foi validado</p>
               </div>
+              <ul className="list-none p-0 m-0 rounded-b-[1.1rem] overflow-hidden">
+                {evidences.map((e) => (
+                  <li key={e.n} className="border-t-2 border-[#0A1128]/15 first:border-t-0">
+                    <a
+                      href={e.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="min-h-[60px] px-6 md:px-7 flex items-center justify-between gap-3 text-[18px] font-extrabold text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors"
+                    >
+                      Ver Evidência {e.n} <ExternalLink size={20} strokeWidth={3} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
+          </Reveal>
+        </div>
+      </section>
 
-            <div className="flex-1 w-full flex flex-col border-l-4 lg:border-l-8 border-[#1E293B] pl-6 lg:pl-10 pb-10 mt-10 lg:mt-0">
-              <h2 className="text-[13px] font-extrabold text-[#C6EDDF]/50 uppercase tracking-widest mb-6">
-                O que projetamos?
-              </h2>
-              
-              <p className="text-[20px] md:text-[28px] leading-[1.6] font-bold break-words">
-                <motion.span {...textViewportProps} className="text-[#FDFBF7] inline-block mb-2 will-change-transform">
-                  Como o jovem ainda não tem idade para o ensino técnico formal, o Hub de Micro-Renda Escolar utiliza o espaço da escola no contraturno como um polo de serviços.
-                </motion.span>
-                <br/>
-                <motion.span {...textViewportProps} className="text-[#FDFBF7] inline-block mb-2 will-change-transform">
-                  Profissionais da vizinhança ensinam ofícios rápidos aos alunos, como aplicação de película de celular ou design de sobrancelha.
-                </motion.span>
-                <br/>
-                <motion.span {...textViewportProps} className="text-[#FDFBF7] inline-block mb-2 will-change-transform">
-                  Os estudantes aplicam esse aprendizado cobrando preços populares na própria comunidade, gerando renda lícita imediata.
-                </motion.span>
-                <br/>
-                <motion.span {...textViewportProps} className="text-[#FDFBF7] inline-block mb-2 will-change-transform">
-                  As matérias regulares ganham aplicação imediata. A matemática serve para estruturar o fluxo de caixa e precificar o trabalho, enquanto o português melhora o atendimento e a divulgação digital.
-                </motion.span>
-                <br/>
-                <motion.span {...textViewportProps} className="text-[#C6EDDF] font-extrabold inline-block mb-2 will-change-transform">
-                  Para blindar o jovem contra o aliciamento e a evasão, a participação no Hub exige 85% de presença nas aulas regulares.
-                </motion.span>
-                <br/>
-                <motion.span {...textViewportProps} className="text-[#FDFBF7] inline-block mb-2 will-change-transform">
-                  A regra de retenção prevê flexibilidade. Faltas justificadas por saúde ou urgências familiares graves são acolhidas para garantir que o aluno não perca sua fonte de renda lícita quando mais precisa.
-                </motion.span>
-                <br/>
-                <motion.span {...textViewportProps} className="text-[#C6EDDF] font-extrabold inline-block will-change-transform">
-                  O foco central é manter o aluno estudando, sem excluí-lo.
-                </motion.span>
-              </p>
-            </div>
+      {/* 3. Contexto e projeção */}
+      <section className="surface-navy">
+        <div className="container-x grid grid-cols-12 lg:gap-x-10 gap-y-14 py-16 md:py-24">
+          <Reveal className="col-span-12 lg:col-span-4 flex flex-col gap-6 lg:sticky lg:top-28 self-start">
+            <h2 className="eyebrow text-[#C6EDDF]">Contexto e Dados</h2>
+            <p className="text-[20px] text-[#FDFBF7] font-bold leading-[1.6]">
+              Segundo o IBGE, a necessidade de trabalhar e o desinteresse são os principais motivos para o abandono do ensino público. A solução precisa resolver o aspecto financeiro e dar sentido prático aos estudos simultaneamente.
+            </p>
+            <a
+              href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/28286-necessidade-de-trabalhar-e-desinteresse-sao-principais-motivos-para-abandono-escolar"
+              target="_blank" rel="noopener noreferrer"
+              className="btn btn-mint w-fit"
+            >
+              Matéria do IBGE <ArrowRight size={16} strokeWidth={3} />
+            </a>
+          </Reveal>
 
+          <div className="col-span-12 lg:col-span-8 lg:border-l-[3px] lg:border-[#C9A46B] lg:pl-12">
+            <Reveal as="h2" className="eyebrow text-[#C6EDDF] mb-8">O que projetamos?</Reveal>
+            <Stagger as="ol" className="list-none p-0 m-0 flex flex-col gap-6 md:gap-8">
+              {projections.map((p, i) => <Projection key={i} text={p.text} hi={p.hi} />)}
+            </Stagger>
           </div>
         </div>
       </section>
 
-      <section ref={refLed} className="w-full max-w-[100vw] overflow-hidden bg-[#C6EDDF] py-40 flex justify-center">
-        <div className="w-full max-w-7xl px-6 md:px-10 flex flex-col md:flex-row relative items-center justify-between gap-16">
-          
-          <div className="flex flex-col z-10 w-full md:w-3/5">
-            <h2 className="text-[16px] font-extrabold text-[#0A1128] uppercase tracking-[0.2em] mb-4 text-center md:text-left">
-              Desafio LED
-            </h2>
-            <motion.div 
-              style={{ scale: scaleLedBlock }}
-              className="origin-center md:origin-left flex w-full justify-center md:justify-start will-change-transform"
-            >
-              <p className="text-[64px] md:text-[96px] lg:text-[120px] font-extrabold text-[#0A1128] tracking-tighter leading-[0.9] text-center md:text-left">
-                Top 20<br/>GLOBO
-              </p>
-            </motion.div>
-            <p className="text-[20px] md:text-[24px] text-[#0A1128] mt-8 font-bold text-center md:text-left max-w-lg mx-auto md:mx-0">
+      {/* 4. Desafio LED */}
+      <section className="bg-[#C6EDDF]">
+        <div className="container-x grid grid-cols-12 lg:gap-x-10 gap-y-10 py-16 md:py-24 items-end">
+          <Stagger className="col-span-12 lg:col-span-8 flex flex-col gap-6">
+            <Item as="h2" className="eyebrow text-[#0A1128]">Desafio LED</Item>
+            <Item as="p" className="font-extrabold text-[#0A1128] tracking-tighter leading-[0.92] text-[clamp(3.5rem,1.5rem+9vw,9rem)]">
+              Top 20<br />GLOBO
+            </Item>
+            <Item as="p" className="lede text-[20px] md:text-[24px] text-[#0A1128] font-bold max-w-2xl">
               De mais de 3.820 inscrições a um dos 20 projetos selecionados no Desafio LED 2026 promovido pela Fundação Roberto Marinho e Grupo Globo.
-            </p>
-          </div>
-          
-          <div className="w-full md:w-2/5 flex flex-col gap-8 justify-center items-center md:items-end mt-10 md:mt-0">
-            <motion.div 
-              style={{ y: yLedBtn }} 
-              className="will-change-transform w-full sm:w-auto"
-            >
-              <a 
-                href="https://somos.globo.com/movimento-led/desafio-led/noticia/desafio-led-globo-2026-divulga-os-20-projetos-selecionados-para-a-proxima-etapa.ghtml" 
-                target="_blank" rel="noopener noreferrer" 
-                className="flex items-center justify-center gap-3 text-[18px] font-extrabold text-[#FDFBF7] bg-[#0A1128] hover:bg-black px-10 py-6 rounded-full transition-colors whitespace-nowrap shadow-2xl w-full"
-              >
-                Ver Top 20 <ExternalLink size={22} strokeWidth={3} />
-              </a>
-            </motion.div>
+            </Item>
+          </Stagger>
 
-            <motion.div 
-              style={{ y: yLedBtn }} 
-              className="flex flex-col items-center md:items-end gap-3 will-change-transform w-full sm:w-auto"
+          <Reveal delay={0.1} className="col-span-12 lg:col-span-4 flex flex-col gap-6 lg:items-end">
+            <a
+              href="https://somos.globo.com/movimento-led/desafio-led/noticia/desafio-led-globo-2026-divulga-os-20-projetos-selecionados-para-a-proxima-etapa.ghtml"
+              target="_blank" rel="noopener noreferrer"
+              className="btn btn-navy w-full text-[18px] py-5 shadow-[6px_6px_0_#C9A46B]"
             >
-              <span className="text-[14px] font-extrabold text-[#0A1128]/70 uppercase tracking-widest">
-                Ver Fases Anteriores no G1
-              </span>
-              <div className=" gap-6">
-                <a 
-                  href="https://somos.globo.com/movimento-led/desafio-led/noticia/desafio-led-globo-2026-divulga-os-40-projetos-selecionados-para-a-proxima-etapa.ghtml" 
-                  target="_blank" rel="noopener noreferrer" 
-                  className="flex items-center gap-1.5 text-[15px] font-bold text-[#0A1128] hover:text-black transition-colors"
+              Ver Top 20 <ExternalLink size={22} strokeWidth={3} />
+            </a>
+            <div className="flex flex-col gap-1 lg:items-end w-full">
+              <span className="text-[13px] font-extrabold text-[#0A1128]/80 uppercase tracking-widest">Ver Fases Anteriores no G1</span>
+              <div className="flex gap-6">
+                <a
+                  href="https://somos.globo.com/movimento-led/desafio-led/noticia/desafio-led-globo-2026-divulga-os-40-projetos-selecionados-para-a-proxima-etapa.ghtml"
+                  target="_blank" rel="noopener noreferrer"
+                  className="min-h-[44px] flex items-center gap-1.5 text-[16px] font-bold text-[#0A1128] hover:underline"
                 >
                   Top 40 <ExternalLink size={16} strokeWidth={3} />
                 </a>
-                <a 
-                  href="https://somos.globo.com/movimento-led-luz-na-educacao/desafio-led/noticia/desafio-led-globo-2026-recebe-mais-de-3820-inscricoes-e-avanca-para-a-proxima-fase.ghtml" 
-                  target="_blank" rel="noopener noreferrer" 
-                  className="flex items-center gap-1.5 text-[15px] font-bold text-[#0A1128] hover:text-black transition-colors"
+                <a
+                  href="https://somos.globo.com/movimento-led-luz-na-educacao/desafio-led/noticia/desafio-led-globo-2026-recebe-mais-de-3820-inscricoes-e-avanca-para-a-proxima-fase.ghtml"
+                  target="_blank" rel="noopener noreferrer"
+                  className="min-h-[44px] flex items-center gap-1.5 text-[16px] font-bold text-[#0A1128] hover:underline"
                 >
                   Top 80 <ExternalLink size={16} strokeWidth={3} />
                 </a>
               </div>
-            </motion.div>
-          </div>
-
+            </div>
+          </Reveal>
         </div>
       </section>
-
     </div>
   );
 }
