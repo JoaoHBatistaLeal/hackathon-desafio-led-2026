@@ -1,23 +1,28 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { Reveal, Stagger, Item } from '../components/Reveal';
+import { Reveal, Stagger, Item, Highlight } from '../components/Reveal';
 
 export default function Home() {
   const navigate = useNavigate();
 
   return (
-    <div className="paper-grain w-full min-h-[calc(100vh-80px)] bg-[#FDFBF7] flex items-center">
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-16 lg:py-20">
-        {/* Título — alinhado às mesmas margens do header e do rodapé */}
-        <Reveal as="h1" className="max-w-5xl text-[34px] sm:text-[44px] md:text-[58px] lg:text-[68px] font-extrabold text-[#0A1128] leading-[1.14] tracking-[-0.025em]">
-          O pico de evasão escolar no Brasil acontece aos{' '}
-          <span className="inline-block text-[#C6EDDF] bg-[#0A1128] px-2.5 py-0.5 rounded-sm whitespace-nowrap mt-1">
-            14 e 15 anos.
-          </span>
-        </Reveal>
+    <div className="w-full min-h-[calc(100vh-80px)] flex flex-col">
+      {/* Faixa 1: título em branco quente (#F5F1E8) com grão de papel */}
+      <section className="surface-warm w-full border-b border-[#0A1128]/12">
+        <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20 lg:py-24">
+          <Reveal as="h1" className="max-w-5xl text-[34px] sm:text-[44px] md:text-[58px] lg:text-[68px] font-extrabold text-[#0A1128] leading-[1.14] tracking-[-0.025em]">
+            O pico de evasão escolar no Brasil acontece aos{' '}
+            <Highlight className="inline-block text-[#C6EDDF] bg-[#0A1128] px-2.5 py-0.5 rounded-sm whitespace-nowrap mt-1">
+              14 e 15 anos.
+            </Highlight>
+          </Reveal>
+        </div>
+      </section>
 
-        <div className="border-t border-[#0A1128]/15 mt-10 md:mt-14 pt-10 md:pt-12 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 items-start">
+      {/* Faixa 2: leitura e ação em creme (#FDFBF7) com grão de papel */}
+      <section className="paper-grain w-full flex-1 bg-[#FDFBF7]">
+        <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 items-start">
           {/* Coluna de leitura: contexto */}
           <Stagger className="lg:col-span-6 xl:col-span-6 flex flex-col gap-6 max-w-[60ch]">
             <Item as="p" className="text-[17px] md:text-[20px] text-[#0A1128]/80 font-medium leading-[1.65]">
@@ -75,7 +80,7 @@ export default function Home() {
             </div>
           </Stagger>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

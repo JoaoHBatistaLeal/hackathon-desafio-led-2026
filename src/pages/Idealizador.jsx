@@ -24,7 +24,8 @@ export default function Idealizador() {
   return (
     <div className="w-full bg-[#FDFBF7]">
       {/* 1. Abertura: texto institucional à esquerda + Polaroid (único gesto manual) à direita */}
-      <section className="paper-grain w-full max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20 lg:py-24">
+      <section className="surface-warm w-full border-b border-[#0A1128]/12">
+        <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-12 items-center">
           <Stagger className="lg:col-span-7 flex flex-col gap-6 order-2 lg:order-1">
             <Item as="h1" className="text-[40px] sm:text-[52px] lg:text-[64px] font-extrabold text-[#0A1128] leading-[1.06] tracking-[-0.025em]">
@@ -68,6 +69,7 @@ export default function Idealizador() {
               </figure>
             </div>
           </Reveal>
+        </div>
         </div>
       </section>
 

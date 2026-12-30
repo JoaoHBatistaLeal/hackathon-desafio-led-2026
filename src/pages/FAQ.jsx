@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { EASE, DURATION } from '../components/motionTokens';
+import { Reveal, Stagger, Item } from '../components/Reveal';
 
 const faqs = [
   { q: 'Para quem é o hub de micro renda?', a: 'Alunos matriculados do 9º ao 3º ano do Ensino Médio, não cursando ensino técnico.' },
@@ -13,14 +14,14 @@ const faqs = [
   { q: 'A quem os serviços são oferecidos?', a: 'Comunidade, a preços populares.' },
 ];
 
-function AccordionItem({ index, question, answer, isOpen, onToggle }) {
+function AccordionItem({ index, question, answer, isOpen, isLast, onToggle }) {
   const reduce = useReducedMotion();
   const panelId = `faq-panel-${index}`;
   const btnId = `faq-trigger-${index}`;
 
   return (
     <div
-      className={`border-t border-[#0A1128]/15 last:border-b border-l-[3px] transition-colors ${
+      className={`border-t border-[#0A1128]/15 ${isLast ? 'border-b' : ''} border-l-[3px] transition-colors ${
         isOpen
           ? 'border-l-[#C6EDDF] bg-[#EBF5F1]/75'
           : 'border-l-transparent hover:border-l-[#0A1128]/25 hover:bg-[#0A1128]/[0.025]'
@@ -80,28 +81,34 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <div className="paper-grain w-full min-h-[calc(100vh-80px)] bg-[#FDFBF7] py-14 md:py-20 pb-20 md:pb-28">
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 items-start">
-        <div className="lg:col-span-4 lg:sticky lg:top-28 min-w-0">
-          <h1 className="text-[36px] sm:text-[42px] lg:text-[46px] xl:text-[56px] font-extrabold text-[#0A1128] leading-[1.08] tracking-[-0.025em]">
-            <span className="block whitespace-nowrap">Perguntas</span>
-            <span className="block whitespace-nowrap text-[#0A1128]/65">Frequentes</span>
-          </h1>
+    <div className="w-full min-h-[calc(100vh-80px)] flex flex-col">
+      <section className="surface-warm w-full border-b border-[#0A1128]/12">
+        <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-16 lg:py-20">
+          <Reveal as="h1" className="text-[36px] sm:text-[44px] lg:text-[56px] xl:text-[64px] font-extrabold text-[#0A1128] leading-[1.06] tracking-[-0.025em]">
+            <span className="whitespace-nowrap">Perguntas</span>{' '}
+            <span className="whitespace-nowrap text-[#0A1128]/65">Frequentes</span>
+          </Reveal>
         </div>
+      </section>
 
-        <div className="lg:col-span-8 flex flex-col">
-          {faqs.map((faq, i) => (
-            <AccordionItem
-              key={faq.q}
-              index={i}
-              question={faq.q}
-              answer={faq.a}
-              isOpen={openIndex === i}
-              onToggle={() => setOpenIndex(openIndex === i ? null : i)}
-            />
-          ))}
+      <section className="paper-grain w-full flex-1 bg-[#FDFBF7] py-10 md:py-16 pb-20 md:pb-28">
+        <div className="w-full max-w-7xl mx-auto px-6 md:px-10 grid grid-cols-1 lg:grid-cols-12">
+          <Stagger className="lg:col-span-9 flex flex-col">
+            {faqs.map((faq, i) => (
+              <Item key={faq.q}>
+                <AccordionItem
+                  index={i}
+                  question={faq.q}
+                  answer={faq.a}
+                  isOpen={openIndex === i}
+                  isLast={i === faqs.length - 1}
+                  onToggle={() => setOpenIndex(openIndex === i ? null : i)}
+                />
+              </Item>
+            ))}
+          </Stagger>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
