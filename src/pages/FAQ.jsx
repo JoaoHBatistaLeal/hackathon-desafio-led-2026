@@ -77,7 +77,7 @@ function AccordionItem({ index, question, answer, isOpen, onToggle }) {
 }
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(null);
 
   return (
     <div className="paper-grain w-full min-h-[calc(100vh-80px)] bg-[#FDFBF7] py-14 md:py-20 pb-20 md:pb-28">
