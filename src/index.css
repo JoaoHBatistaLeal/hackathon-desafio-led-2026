@@ -125,3 +125,42 @@ p { text-wrap: pretty; }
 @media (max-width: 639px) {
   .btn { width: 100%; }
 }
+
+/* ── Acabamento: profundidade e microinterações ─────────────────────── */
+.surface-paper { position: relative; isolation: isolate; }
+.surface-paper::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60rem 28rem at 92% -10%, rgba(242, 177, 52, 0.20), transparent 60%),
+    radial-gradient(52rem 32rem at -8% 110%, rgba(198, 237, 223, 0.75), transparent 60%);
+}
+.surface-navy { position: relative; isolation: isolate; }
+.surface-navy::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(46rem 26rem at 85% 0%, rgba(198, 237, 223, 0.10), transparent 65%);
+}
+
+.card-hard { transition: transform .35s var(--ease-out-soft), box-shadow .35s var(--ease-out-soft); }
+@media (hover: hover) {
+  .card-hard:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--color-brand-navy); }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(0.97); }
+  .btn svg { transition: transform .3s var(--ease-out-soft); }
+  .btn:hover svg { transform: translateX(3px); }
+}
+
+/* link de navegação com sublinhado que desenha */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: ""; position: absolute; left: 1rem; right: 1rem; bottom: 7px; height: 2px;
+  background: var(--color-brand-sun); transform: scaleX(0); transform-origin: left;
+  transition: transform .35s var(--ease-out-soft);
+}
+@media (hover: hover) { .nav-link:not([aria-current]):hover::after { transform: scaleX(1); } }
+
+.header-solid { box-shadow: 0 10px 30px -18px rgba(10, 17, 40, 0.35); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-hard, .btn, .btn svg, .nav-link::after { transition: none; }
+  .card-hard:hover, .btn:hover, .btn:hover svg { transform: none; }
+}

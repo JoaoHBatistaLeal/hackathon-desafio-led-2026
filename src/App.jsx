@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Menu, X, ExternalLink } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
+import { MotionConfig, motion } from 'framer-motion';
 
 import Home from './pages/Home';
 import Projeto from './pages/Projeto';
@@ -26,12 +26,20 @@ function Header() {
   const menuOpen = openAt === location.pathname;
   const setMenuOpen = (v) => setOpenAt(v ? location.pathname : null);
 
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/92 backdrop-blur-md border-b border-[#0A1128]/10">
+    <header className={`fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/92 backdrop-blur-md border-b border-[#0A1128]/10 transition-shadow duration-300 ${scrolled ? 'header-solid' : ''}`}>
       <div className="container-x h-[80px] flex items-center justify-between gap-6">
         <Link to="/" className="text-[22px] font-extrabold tracking-tight text-[#0A1128] min-h-[44px] flex items-center">
           Educa<span className="relative">HUB<span aria-hidden="true" className="absolute left-0 right-0 -bottom-0.5 h-[3px] bg-[#F2B134]" /></span>
@@ -45,7 +53,7 @@ function Header() {
                 key={link.path}
                 to={link.path}
                 aria-current={active ? 'page' : undefined}
-                className={`min-h-[44px] px-3 lg:px-4 inline-flex items-center gap-2 rounded-full text-[14px] lg:text-[15px] font-extrabold tracking-tight transition-colors whitespace-nowrap ${
+                className={`nav-link min-h-[44px] px-3 lg:px-4 inline-flex items-center gap-2 rounded-full text-[14px] lg:text-[15px] font-extrabold tracking-tight transition-colors whitespace-nowrap ${
                   active ? 'text-[#C6EDDF] bg-[#0A1128]' : 'text-[#0A1128]/75 hover:text-[#0A1128] hover:bg-[#0A1128]/5'
                 }`}
               >
@@ -162,6 +170,22 @@ function Footer() {
   );
 }
 
+function Pages() {
+  const location = useLocation();
+  return (
+    <motion.div key={location.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
+      <Routes location={location}>
+        <Route path="/" element={<Home />} />
+        <Route path="/projeto" element={<Projeto />} />
+        <Route path="/gestores" element={<Gestores />} />
+        <Route path="/voluntarios" element={<Voluntarios />} />
+        <Route path="/faq" element={<FAQ />} />
+        <Route path="/idealizador" element={<Idealizador />} />
+      </Routes>
+    </motion.div>
+  );
+}
+
 export default function App() {
   return (
     <Router>
@@ -169,14 +193,7 @@ export default function App() {
         <div className="min-h-screen font-sans selection:bg-[#C6EDDF] selection:text-[#0A1128] overflow-x-clip">
           <Header />
           <main className="pt-[80px]">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/projeto" element={<Projeto />} />
-              <Route path="/gestores" element={<Gestores />} />
-              <Route path="/voluntarios" element={<Voluntarios />} />
-              <Route path="/faq" element={<FAQ />} />
-              <Route path="/idealizador" element={<Idealizador />} />
-            </Routes>
+            <Pages />
           </main>
           <Footer />
         </div>

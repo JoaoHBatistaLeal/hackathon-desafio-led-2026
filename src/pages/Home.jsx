@@ -4,9 +4,9 @@ import { Reveal, Stagger, Item } from '../components/Reveal';
 import StatList from '../components/StatList';
 
 const stats = [
-  { value: '85%', label: 'de presença nas aulas regulares para participar do Hub' },
+  { value: '85%', count: { to: 85, suffix: '%' }, label: 'de presença nas aulas regulares para participar do Hub' },
   { value: '2 a 4 h', label: 'por bloco: o voluntário ensina um ofício rápido' },
-  { value: 'Top 20', label: 'de mais de 3.820 inscrições no Desafio LED Globo 2026' },
+  { value: 'Top 20', count: { to: 20, prefix: 'Top ' }, label: 'de mais de 3.820 inscrições no Desafio LED Globo 2026' },
 ];
 
 export default function Home() {

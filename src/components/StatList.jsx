@@ -1,4 +1,5 @@
 import { Stagger, Item } from './Reveal';
+import CountUp from './CountUp';
 
 // Dados já existentes no conteúdo do projeto (nada novo). Número = acento âmbar.
 export default function StatList({ stats, tone = 'light' }) {
@@ -19,7 +20,7 @@ export default function StatList({ stats, tone = 'light' }) {
             }`}
           >
             {!dark && <span className="block h-1.5 w-10 bg-[#F2B134] mb-3" aria-hidden="true" />}
-            {s.value}
+            {s.count ? <CountUp to={s.count.to} prefix={s.count.prefix} suffix={s.count.suffix} /> : s.value}
           </span>
           <span className={`text-[16px] font-bold leading-snug ${dark ? 'text-[#FDFBF7]' : 'text-[#0A1128]/80'}`}>
             {s.label}

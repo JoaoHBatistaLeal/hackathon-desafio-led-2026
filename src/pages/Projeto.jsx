@@ -1,4 +1,5 @@
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion';
 import { ExternalLink, ArrowRight, ArrowDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal, Stagger, Item } from '../components/Reveal';
@@ -6,7 +7,7 @@ import { EASE, DURATION } from '../components/motionTokens';
 import StatList from '../components/StatList';
 
 const heroStats = [
-  { value: '85%', label: 'de presença nas aulas regulares para participar do Hub' },
+  { value: '85%', count: { to: 85, suffix: '%' }, label: 'de presença nas aulas regulares para participar do Hub' },
   { value: '2 a 4 h', label: 'por bloco de voluntariado' },
 ];
 
@@ -27,6 +28,17 @@ const projections = [
 ];
 
 const chip = 'bg-[#C6EDDF] text-[#0A1128] hover:bg-[#0A1128] hover:text-[#C6EDDF] transition-colors px-1.5 py-0.5 rounded-sm underline decoration-2 underline-offset-4';
+
+function Projection({ text, hi }) {
+  const ref = useRef(null);
+  const focus = useInView(ref, { margin: '-42% 0px -42% 0px' });
+  return (
+    <Item as="li" className="relative">
+      <span aria-hidden="true" className={`absolute -left-5 lg:-left-[3.4rem] top-[0.55em] h-[2px] bg-[#F2B134] origin-left transition-all duration-500 ease-out ${focus ? 'w-4 lg:w-10 opacity-100' : 'w-1.5 opacity-50'}`} />
+      <p ref={ref} className={`text-[20px] md:text-[26px] leading-[1.5] font-bold ${hi ? 'text-[#C6EDDF] font-extrabold' : 'text-[#FDFBF7]'}`}>{text}</p>
+    </Item>
+  );
+}
 
 export default function Projeto() {
   const { scrollYProgress } = useScroll();
@@ -147,15 +159,7 @@ export default function Projeto() {
           <div className="col-span-12 lg:col-span-8 lg:border-l-4 lg:border-[#F2B134] lg:pl-12">
             <Reveal as="h2" className="eyebrow text-[#C6EDDF] mb-8">O que projetamos?</Reveal>
             <Stagger as="ol" className="list-none p-0 m-0 flex flex-col gap-6 md:gap-8">
-              {projections.map((p, i) => (
-                <Item
-                  as="li"
-                  key={i}
-                  className={`text-[20px] md:text-[26px] leading-[1.5] font-bold ${p.hi ? 'text-[#C6EDDF] font-extrabold' : 'text-[#FDFBF7]'}`}
-                >
-                  {p.text}
-                </Item>
-              ))}
+              {projections.map((p, i) => <Projection key={i} text={p.text} hi={p.hi} />)}
             </Stagger>
           </div>
         </div>
