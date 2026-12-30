@@ -57,8 +57,13 @@ body {
   scroll-margin-top: 80px;
 }
 
+/* Hairline única para demarcar nav, faixas e sections com consistência. */
+.section-divider {
+  border-bottom: 1px solid rgba(10, 17, 40, 0.14);
+}
+
 /* Textura sutil de papel + variação tonal derivada da paleta original.
-   .surface-warm (#F5F1E8) é exclusiva do hero de /idealizador (contexto papel/Polaroid). */
+   .surface-warm (#F5F1E8) é exclusiva de /idealizador e 404 (contexto papel/fita). */
 .paper-grain,
 .surface-mint-subtle,
 .surface-mint-soft,

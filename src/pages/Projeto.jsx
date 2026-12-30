@@ -69,7 +69,7 @@ export default function Projeto() {
         </motion.div>
       </motion.div>
 
-      <section ref={refHeader} className="w-full relative h-[60vh] flex items-center justify-center bg-[#FDFBF7] overflow-hidden">
+      <section ref={refHeader} className="paper-grain section-divider w-full relative h-[56vh] flex items-center justify-center bg-[#FDFBF7] overflow-hidden">
         <div className="w-full max-w-7xl px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-y-6 md:gap-8 items-end relative z-10">
           <div className="md:col-span-8 overflow-hidden py-4 min-w-0">
             <motion.h1 
@@ -84,7 +84,7 @@ export default function Projeto() {
         </div>
       </section>
 
-      <section ref={refVal} className="w-full py-32 flex justify-center bg-[#FDFBF7] relative z-20 overflow-hidden">
+      <section ref={refVal} className="surface-mint-soft section-divider w-full py-24 md:py-32 flex justify-center relative z-20 overflow-hidden">
         <div className="w-full max-w-7xl px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
           
           <div className="col-span-1 md:col-span-7 flex flex-col justify-center">
@@ -230,7 +230,7 @@ export default function Projeto() {
         </div>
       </section>
 
-      <section ref={refLed} className="w-full max-w-[100vw] overflow-hidden bg-[#C6EDDF] py-40 flex justify-center">
+      <section ref={refLed} className="surface-mint-soft w-full max-w-[100vw] overflow-hidden py-32 md:py-40 flex justify-center">
         <div className="w-full max-w-7xl px-6 md:px-10 flex flex-col md:flex-row relative items-center justify-between gap-16">
           
           <div className="flex flex-col z-10 w-full md:w-3/5">

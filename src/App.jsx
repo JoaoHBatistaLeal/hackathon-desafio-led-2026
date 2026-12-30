@@ -28,7 +28,7 @@ function Header() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/90 backdrop-blur-md border-b flex justify-center border-[#0A1128]/10">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#FDFBF7]/95 backdrop-blur-md section-divider flex justify-center">
       <div className="w-full max-w-7xl px-6 md:px-10 h-[80px] grid grid-cols-12 items-center gap-4">
 
         <div className="col-span-8 md:col-span-2 lg:col-span-3 flex items-center">

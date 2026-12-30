@@ -8,8 +8,8 @@ export default function Home() {
 
   return (
     <div className="w-full min-h-[calc(100vh-80px)] flex flex-col">
-      {/* Faixa 1: título em tint bem leve de verde-água (#F3FAF7) com grão de papel */}
-      <section className="surface-mint-subtle w-full border-b border-[#0A1128]/10">
+      {/* Faixa 1: título em branco quente (#FDFBF7) com grão de papel */}
+      <section className="paper-grain section-divider w-full bg-[#FDFBF7]">
         <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20 lg:py-24">
           <Reveal as="h1" className="max-w-5xl text-[34px] sm:text-[44px] md:text-[58px] lg:text-[68px] font-extrabold text-[#0A1128] leading-[1.14] tracking-[-0.025em]">
             O pico de evasão escolar no Brasil acontece aos{' '}
@@ -20,8 +20,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Faixa 2: leitura e ação em creme (#FDFBF7) com grão de papel */}
-      <section className="paper-grain w-full flex-1 bg-[#FDFBF7]">
+      {/* Faixa 2: leitura e ação em verde-água diluído (#EBF5F1) com grão de papel */}
+      <section className="surface-mint-soft w-full flex-1">
         <div className="w-full max-w-7xl mx-auto px-6 md:px-10 py-12 md:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-12 items-start">
           {/* Coluna de leitura: contexto */}
           <Stagger className="lg:col-span-6 xl:col-span-6 flex flex-col gap-6 max-w-[60ch]">
@@ -61,7 +61,7 @@ export default function Home() {
                   whileHover={{ scale: 0.99 }}
                   whileTap={{ scale: 0.97 }}
                   onClick={() => navigate('/voluntarios')}
-                  className="w-full min-h-[54px] bg-[#EBF5F1] hover:bg-[#D9EFE7] border border-[#C6EDDF] text-[#0A1128] font-extrabold px-7 py-3.5 rounded-full text-[16px] text-center shadow-none transition-colors whitespace-nowrap"
+                  className="w-full min-h-[54px] bg-[#FDFBF7] hover:bg-[#D9EFE7] border border-[#C6EDDF] text-[#0A1128] font-extrabold px-7 py-3.5 rounded-full text-[16px] text-center shadow-none transition-colors whitespace-nowrap"
                 >
                   Por que ser voluntário?
                 </motion.button>
