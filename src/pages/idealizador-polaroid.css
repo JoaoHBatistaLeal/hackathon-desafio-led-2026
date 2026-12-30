@@ -1,0 +1,73 @@
+/* Escopado apenas à rota /idealizador — único gesto manual da página (Polaroid com fita). */
+.id-polaroid-wrap {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 24rem;
+}
+
+.id-tape {
+  position: absolute;
+  top: -0.95rem;
+  left: 50%;
+  width: 6.75rem;
+  height: 1.85rem;
+  margin-left: -3.375rem;
+  z-index: 2;
+  pointer-events: none;
+  transform: rotate(-2.5deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0 6px, rgba(255, 255, 255, 0) 6px 12px),
+    linear-gradient(180deg, rgba(214, 199, 174, 0.82), rgba(202, 185, 156, 0.62));
+  box-shadow:
+    0 2px 6px rgba(10, 17, 40, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  clip-path: polygon(
+    0 0, 4% 12%, 0 25%, 4% 38%, 0 50%, 4% 62%, 0 75%, 4% 88%, 0 100%,
+    100% 100%, 96% 88%, 100% 75%, 96% 62%, 100% 50%, 96% 38%, 100% 25%, 96% 12%, 100% 0
+  );
+}
+
+.id-polaroid {
+  position: relative;
+  background: #FFFFFF;
+  padding: 0.85rem 0.85rem 4.1rem;
+  border-radius: 3px;
+  border: 1px solid rgba(10, 17, 40, 0.08);
+  box-shadow:
+    0 1px 2px rgba(10, 17, 40, 0.10),
+    0 8px 16px -6px rgba(10, 17, 40, 0.16),
+    0 22px 36px -18px rgba(10, 17, 40, 0.24);
+  transform: rotate(2deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .id-polaroid:hover {
+    transform: rotate(0.4deg) translateY(-2px);
+  }
+}
+
+.id-polaroid-note {
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.95rem;
+  margin: 0;
+  font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  color: #0A1128;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id-polaroid {
+    transition: none;
+  }
+  .id-polaroid:hover {
+    transform: rotate(2deg);
+  }
+}
