@@ -9,6 +9,7 @@ import Gestores from './pages/Gestores';
 import Voluntarios from './pages/Voluntarios';
 import FAQ from './pages/FAQ';
 import Idealizador from './pages/Idealizador';
+import NotFound from './pages/NotFound';
 
 const navLinks = [
   { label: 'O Projeto', path: '/projeto' },
@@ -181,6 +182,7 @@ function Pages() {
         <Route path="/voluntarios" element={<Voluntarios />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/idealizador" element={<Idealizador />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </motion.div>
   );
