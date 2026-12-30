@@ -36,7 +36,7 @@ export default function Gestores() {
           <Reveal className="col-span-12 lg:col-span-3">
             <h2 className="eyebrow text-[#0A1128]/75 lg:sticky lg:top-28">Viabilidade e Execução</h2>
           </Reveal>
-          <Stagger as="ol" className="col-span-12 lg:col-span-9 grid md:grid-cols-3 gap-5 md:gap-6 list-none p-0 m-0">
+          <Stagger as="ol" className="col-span-12 lg:col-span-9 grid md:grid-cols-3 items-start gap-5 md:gap-6 list-none p-0 m-0">
             {viability.map((text, i) => (
               <Item
                 as="li"
