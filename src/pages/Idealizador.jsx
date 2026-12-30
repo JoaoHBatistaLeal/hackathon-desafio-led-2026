@@ -48,14 +48,17 @@ export default function Idealizador() {
           </Stagger>
 
           <Reveal delay={0.1} className="col-span-12 lg:col-span-5 order-1 lg:order-2">
-            <div className="max-w-[26rem] mx-auto lg:ml-auto lg:mr-[1.25rem] taped photo-taped">
+            <div className="relative max-w-[26rem] mx-auto lg:ml-auto lg:mr-[1.25rem] isolate">
+              <span aria-hidden="true" className="notebook-sheet" />
+              <div className="taped photo-taped">
               <span aria-hidden="true" className="tape tape-top" />
               <img
                 src={fotoJoao}
                 alt="João Batista Leal"
                 className="w-full aspect-[4/5] object-cover rounded-[2px]"
               />
-              <p className="absolute left-0 right-0 bottom-2 text-center text-[13px] font-extrabold tracking-widest uppercase text-[#0A1128]/70">João Leal</p>
+              <p className="polaroid-note">João Leal · top 20 entre 3.820</p>
+              </div>
             </div>
           </Reveal>
         </div>
